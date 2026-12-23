@@ -1087,8 +1087,10 @@ needed, so expect adaptation friction rather than verbatim reuse.
 Content: the Burnside opening decomposition `G = M ⋊ C` (~150–300 —
 mathlib's transfer machinery plus the smallest-prime
 normaliser-centraliser glue); **Lemma 2.5 as a package** with its
-equality propagation (~250–400 — the quantitative heart, assembling three
-machine-checked pieces); the modular deduction `p₂ ≡ 1 (mod 3)`
+equality propagation (~250–400 — the quantitative heart, assembling the
+two machine-checked pieces — the exact semidirect identity and the cyclic
+divisor drop — plus the ratio-monotonicity certificates of §3.5 row 11,
+which are new but elementary); the modular deduction `p₂ ≡ 1 (mod 3)`
 (~150–300 — see §4.4 for why this is glue, not machinery); the D/E
 assembly reusing T4/T5 verbatim (~300–500); the equality classification
 with its induction and the final `C_{5^c} × (C₇ ⋊ C₃)` splitting
