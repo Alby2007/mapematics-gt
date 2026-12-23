@@ -645,7 +645,7 @@ Mathlib/GroupTheory/Transfer.lean, already used by the project in
 General/NonNormalSylow.lean; the smallest-prime normaliser-centraliser
 argument is elementary new glue, no machinery — see §4.4]`
 
-#### 3.4.1 Proposition D at `q = 3` [p. 9, verified at the page]
+#### 3.4.1 Proposition D at `q = 3` [pp. 9–10, verified at the pages]
 
 Assume `ψ(G)/ψ(|G|) > 85/301` for contradiction; **induct on `|G|`**.
 
