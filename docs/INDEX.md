@@ -22,6 +22,7 @@ Updated as the project moves; they track the current state.
 
 | file | role |
 |---|---|
+| `gt_dependencies.md` | gt-brief-01 — the group-theory track's first living extraction document: the line-by-line extraction of the two cited-but-unformalised dependencies of Corollary 2 (HLM arXiv:1901.09662, the second-maximal-groups bound; HLM arXiv:1905.12291, Theorem A), the consumption map with both sites typed in project notation, the reuse inventory and orphan accounting, the elementary-attack check, and the decomposition into the two scoped proof briefs (gt-brief-02/03) with costing and the named-lemma gap list. Nothing proved; paper-level scoping. |
 | `sophie_germain_notebook.md` | The reading guide and endpoint inventory for the Sophie Germain track: every public `piSG` endpoint, the Brun lower-bound endpoints, conditional statements, and honesty framing. Currently through Brief 77. |
 | `STATUS.md` | The one-page status summary (Brief 68, current at Brief 80): the unconditional results, the conditional results with exactly the named hypotheses each assumes (copied from the machine-checked obligation baseline), the table of named hypotheses with their statuses, the paper map, and what is not claimed. |
 | `theorem13_2_plan.md` | Brief 68 — the proposed brief-by-brief plan for formalising Koukoulopoulos' Theorem 13.2 in the case the project uses, with the mathlib inventory it rests on; Brief 69 added the status after Briefs A and B and the reviewer's replacement of C–E; Brief 70 marked it complete, with D–E not needed. A plan, not a result. |

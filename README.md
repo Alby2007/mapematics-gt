@@ -12,7 +12,10 @@
 > the expository proof sketches to specialist standard. This track's briefs
 > are `specs/gt-brief-*.md` with tags `gt-brief-NN`, a namespace disjoint
 > from the upstream `math-atlas-brief-*` series. Cross-pollination between
-> the two repositories is by manual cherry-pick only. The rest of this
+> the two repositories is by manual cherry-pick only. gt-brief-01 extracted
+> both unformalised dependencies line by line into `docs/gt_dependencies.md`
+> and scoped the two proof briefs that close the gap (nothing is proved in
+> that brief; the extraction is paper-level scoping). The rest of this
 > README is the upstream snapshot and describes the shared history
 > accurately.
 
