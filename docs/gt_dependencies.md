@@ -886,15 +886,15 @@ pieces exclusive to `q > 3` are marked.
 |---|---|---|---|
 | 1 | Burnside normal `q`-complement at smallest-prime exact division | §3.4.0, the opening move | **mathlib-verified, new glue needed** — `MonoidHom.ker_transferSylow_isComplement'` is in use in the project; the smallest-prime `N_G(C) = C_G(C)` argument is elementary new glue (§4.4) |
 | 2 | `ψ(C_n) ≥ qn²/(p+1)` — Lemma 2.3(4), T1 | D3.2/E3.2 averaging | **machine-checked** — project Step 1 |
-| 3 | averaging over `G` for a large-order element | D3.2/E3.2 | **machine-checked** — exists_element_order_ge_of_nsmul_le in General/Averaging.lean |
+| 3 | averaging over `G` for a large-order element | D3.2/E3.2 | **machine-checked** — the `exists_zpowers_index_lt_*` family (`General/SylowIndexFour.lean`, `General/SylowIndexQ.lean`, `exists_zpowers_index_lt_maxPrimeFac_of_psiC_le` in `General/CyclicMaximality.lean`), which bundles the T1 scaling, the averaging, and the index conversion in one |
 | 4 | Sylow congruence, odd-order excludes `1 + p₂` | D3.3/E3.3 | **machine-checked pattern** — General/SylowSmallIndex.lean |
 | 5 | AAI Corollary B, equality iff central | E3.3 | **machine-checked** — psi_le_mul_complement_and_eq_iff_centralizer |
 | 6 | [4]'s `f`-bound (Theorem 4 of [4] = Theorem 9 of [5]) | D3.1/E3.1, D3.4/E3.4 | **the WS2-extracted input — the mission's core gap, unformalised** |
 | 7 | `f` strictly decreasing | D3.1, Dq.x | **endpoint instances machine-checked** (hlmF_le_121_521); general integer monotonicity is elementary glue |
-| 8 | `121/521 < 85/301` | D3.1/E3.1, E3.4 | **machine-checked** — f5_lt_85_301 in CyclicArithmetic.lean |
+| 8 | `121/521 < 85/301` | D3.1/E3.1, E3.4 | **certificate work, zero machinery** — `hlmF 5 = 121/521` (`hlmF_five`) and the endpoint monotonicity `hlmF_le_121_521` are machine-checked in `General/CyclicArithmetic.lean`, but the numeral comparison with `85/301` is not currently a named lemma anywhere (`85/301` appears nowhere in the development, exactly because Theorem A is unformalised); it is a one-line `norm_num` |
 | 9 | Lemma 2.3(6) — the exact semidirect identity, T2 | inside Lemma 2.5 | **machine-checked** — psi_eq_of_isComplement_and_fixedPointFree |
-| 10 | Lemma 2.3(7) — trivial-or-fixed-point-free dichotomy | D3.3/E3.3, the modular step | **machine-checked** — action_dichotomy in General/CoprimeActions.lean |
-| 11 | Lemma 2.8 of [13]: `λ(p) ≤ λ(p^α)`, equality propagation | inside Lemma 2.5 | **machine-checked** — lambda_mono_pow in CyclicArithmetic.lean |
+| 10 | Lemma 2.3(7) — trivial-or-fixed-point-free dichotomy | D3.3/E3.3, the modular step | **machine-checked** — `mulAut_trivial_or_fixedPointFree` in `General/CoprimeActions.lean` |
+| 11 | Lemma 2.8 of [13]: `λ(p) ≤ λ(p^α)` for `λ(k) = ψ(k)/k`, strict for `α > 1` — the equality propagation of Lemma 2.5 | inside Lemma 2.5 | **NOT machine-checked — elementary new certificate work, honestly reclassified**: the unnormalised monotonicity `psiC_prime_pow_mono` exists in `General/CyclicArithmetic.lean`, but the normalised ratio comparison does not; it unrolls on the machine-checked closed form `psiC_prime_pow` to `p^{α+3}(p^{α−1}−1) ≥ p(p^{α−1}−1)`-shape polynomial arithmetic. On the gap list as part of the `hlm_lemma25` package — glue, not machinery |
 | 12 | cyclic divisor drop `ψ(Z)/ψ(F) ≤ 1/(q²−q+1)` | inside Lemma 2.5 | **machine-checked** — psiC_div_le_inv_quad_of_prime_dvd_div |
 | 13 | **Lemma 2.5 as a packaged lemma** — `g_q(p)` bound incl. its equality propagation (`α = 1` at equality) | D3.3/E3.3 — the quantitative heart | **NOT yet packaged in the project** — all ingredients machine-checked except the package itself and the modular glue; this is the mission's first-order obligation |
 | 14 | the modular deduction: nontrivial order-3 action ⇒ `3 ∣ |Aut C_{p₂^a}|` ⇒ `p₂ ≡ 1 (mod 3)` | D3.3/E3.3 | **elementary new glue** — `(Z/p₂^aZ)×` cardinality machine-checked in mathlib; the extraction into a contradiction is glue, not machinery |
@@ -1023,7 +1023,7 @@ it is **already machine-checked**. The step map:
 | D3.3/E3.3 | normal-Sylow branch: descent, induction, modular deduction `p₂ ≡ 1 (mod 3)`, Lemma 2.5 closure | descent machine-checked; **the modular deduction and Lemma 2.5 are the genuinely new glue** — see §4.4, §4.5 |
 | D3.4/E3.4 | prime-index branch: T4 trichotomy, T5 strictness | **both machine-checked** — `thm31Statement_proved`, `lemma24Statement_proved` |
 | E3.0 | extremal count `ψ(C₇ ⋊ C₃) = 85` | **machine-checked in generality** — `psiRatio_group_formula` |
-| E3.3-end | final form `C_{5^c} × (C₇ ⋊ C₃)`: trivial/faithful splitting of the complement's action | glue on the machine-checked dichotomy (`action_dichotomy`) and the extremal uniqueness machinery (`semidirect_primePrime_unique_of_cyclic`) |
+| E3.3-end | final form `C_{5^c} × (C₇ ⋊ C₃)`: trivial/faithful splitting of the complement's action | glue on the machine-checked dichotomy (`mulAut_trivial_or_fixedPointFree`) and the extremal uniqueness machinery (`semidirect_primePrime_unique_of_cyclic`) |
 
 **The honest orphan accounting.** Machine-checked pieces of the project
 that the two proofs *consume* are exactly the rows above — the entire
@@ -1141,7 +1141,7 @@ disguise. The full list of candidates from the extractions, with verdicts:
    project's own prime-prime machinery is built on exactly this bridge:
    `zmodUnitMulAut`, `orderOf_zmodUnitMulAut`,
    `exists_zmod_unit_orderOf_eq_of_prime_dvd_pred`
-   (`Parametric/PrimePrimeArithmetic.lean`) identify units of `ZMod` with
+   (`Parametric/ExtremalConstruction.lean`) identify units of `ZMod` with
    automorphisms of cyclic groups and control their orders; mathlib's
    `totient_prime_pow` gives the cardinality `φ(p₂^a) = p₂^{a−1}(p₂−1)`.
    The assembly — pulling an order-3 action back to an order-3 unit and
@@ -1214,7 +1214,9 @@ gt-brief-02** (`Thm9StatementOdd`):
   cyclic `p`-subgroup, coprime complement, `q` the smallest prime divisor
   of `|⟨y⟩|`: `psiRatio G ≤ g_q(p)` in project notation, **with the
   equality propagation** (`psiRatio G = g_q(p) → |P| = p` — the
-  `α = 1` strictness of `lambda_mono_pow`).
+  `α = 1` strictness of the normalised ratio monotonicity, which is
+  itself part of the package to be built: elementary on the
+  machine-checked `psiC_prime_pow` closed form, see §3.5 row 11).
 - `three_dvd_autCard_of_fpf_action` — the modular deduction: fixed-point-free
   order-3 action on `C_{p^a}` gives `3 ∣ p − 1`.
 - `gq3_antitone` / `gq3_at_seven` — `g₃` decreasing in the second argument
