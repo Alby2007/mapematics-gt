@@ -7,6 +7,33 @@ concept-graph pipeline it grew out of. Work is organised in numbered **briefs**
 (protocols in `specs/math-atlas-brief-*.md`), each frozen at a git tag when
 done. Read `README.md` first; `docs/INDEX.md` classifies the documentation.
 
+## The gt-track fossilization contract (added 2026-12-23, gt-brief-01)
+
+This repository (`maths2`, remote `mapematics-gt`) is the group-theory-paper
+track, forked from `mapematics` at master `c6721a0`. The contract:
+
+1. **The sieve track is fossilized here.** The Sophie Germain sieve
+   development — everything the upstream track actively develops — is a
+   frozen snapshot in this repository and is never edited here; it continues
+   upstream. Conversely the group-theory development is fossilized upstream:
+   all group-theory work happens in this repository.
+2. **Brief namespace.** This track's specs are `specs/gt-brief-*.md` and its
+   freeze tags are `gt-brief-NN`, disjoint from the upstream
+   `math-atlas-brief-*` series by design. The upstream briefs and tags in the
+   shared history keep their original names.
+3. **Cross-pollination is manual cherry-pick only.** There is no merge
+   workflow between the two repositories; a needed upstream or downstream
+   change is ported deliberately, one commit at a time, and recorded as such.
+4. **The mission** is the paper *A sharp bound for sums of element orders in
+   non-nilpotent groups of odd order*: first closing its last honesty gap —
+   the two cited-but-unformalized dependencies of Corollary 2 — then bringing
+   the expository proof sketches to specialist standard. The honesty frame is
+   unchanged.
+
+Everything below this section is the upstream snapshot; where it says "this
+repository" it describes the shared history and the shared disciplines, which
+continue to apply unchanged.
+
 ## Non-negotiable disciplines
 
 These are enforced by review and by `check.sh`; violating them is the worst

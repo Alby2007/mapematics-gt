@@ -7,6 +7,15 @@ live in `corrections.md`. Brief protocols and acceptance criteria are not
 here — they are in `specs/math-atlas-brief-*.md`. The narrative overview is
 the repository `README.md`; paper drafts are in `paper/`.
 
+> **Track note (2026-12-23, gt-brief-01).** This repository is the
+> group-theory-paper track forked from `mapematics` at `c6721a0`; the sieve
+> track is fossilized here and the group-theory development fossilized
+> upstream (the contract is in `AGENTS.md` and the `README.md` top note).
+> This track's briefs are `specs/gt-brief-*.md`. Documents the gt track
+> adds to `docs/` are registered below in their classification as they
+> appear, marked with their `gt-brief-NN` origin; everything else in this
+> index is the upstream snapshot and describes the shared history.
+
 ## Living documents — read these first
 
 Updated as the project moves; they track the current state.
