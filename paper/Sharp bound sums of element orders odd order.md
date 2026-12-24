@@ -20,7 +20,7 @@ For groups of odd order, Herzog, Longobardi and Maj \[5\] proved: if G is non-cy
 
 *Proof.* Let q be the smallest prime divisor of \|G\| and suppose G is not nilpotent, so not cyclic. If q ≥ 5, the bound of \[4\] gives ψ′(G) ≤ f(q) ≤ f(5) = 121/521, where f(x) = (x<sup>4</sup> + x<sup>3</sup> − x<sup>2</sup> + 1)/(x<sup>5</sup> + 1). If q = 3 and 9 ∣ \|G\|, Theorem 1 gives ψ′(G) ≤ 679/2623. Both values are below 85/301. The remaining case, q = 3 exactly dividing \|G\|, is Theorem A of \[5\], including its equality statement. ∎
 
-Corollary 2 is the odd-order counterpart of the 13/21 criterion. Theorem 1 is the ingredient not covered by \[4\] and \[5\]; the corollary also uses those two results, which we have not formalised.
+Corollary 2 is the odd-order counterpart of the 13/21 criterion. Theorem 1 is the ingredient not covered by \[4\] and \[5\]; the corollary also uses those two results. The inequality of \[4\] is formalised for odd-order groups, the form used here; Theorem A of \[5\] is not yet formalised.
 
 ## 2. Tools
 
@@ -199,7 +199,15 @@ theorem PsiQ2.main_sharp (G : Type u) [Group G] [Fintype G] :
 
 where IsExtremal63 G says that G ≅ (C<sub>7</sub> ⋊ C<sub>9</sub>) × C<sub>m</sub> for some m ≥ 1 with (m, 63) = 1. Both depend only on Lean’s standard axioms.
 
-The formalisation does not use the f(q) bound of \[4\]; the exceptional case uses (2.1) instead. It covers Theorems 1 and 3. The proof is organised as a parametric framework: the group theory is proved once for a general smallest prime q and target constant c, under explicit numerical hypotheses, and Theorems 1 and 3 are obtained by checking those hypotheses for q = 3 and c = 679/2623. Corollary 2 additionally relies on \[4\] and \[5\], which we have not formalised.
+The formalisation does not use the f(q) bound of \[4\]; the exceptional case uses (2.1) instead. It covers Theorems 1 and 3. The proof is organised as a parametric framework: the group theory is proved once for a general smallest prime q and target constant c, under explicit numerical hypotheses, and Theorems 1 and 3 are obtained by checking those hypotheses for q = 3 and c = 679/2623. Corollary 2 additionally relies on \[4\] and \[5\].
+
+The inequality of \[4\] is now formalised as well, scoped to odd-order groups — exactly the form the corollary consumes:
+
+```lean
+theorem PsiQ2.thm9StatementOdd_proved : Thm9StatementOdd
+```
+
+where Thm9StatementOdd says: for every non-cyclic finite group H of odd order, ψ′(H) ≤ f(q) with q the smallest prime divisor of \|H\|. The q = 2 case of \[4\] passes through the 7/11 theorem of the earlier exact-upper-bound paper, which is unformalised and never used here, and the equality classification of \[4\] is not part of the statement; neither is consumed by Corollary 2. The theorem takes no hypotheses beyond those displayed, and \#print axioms reports only Lean's standard axioms. Theorem A of \[5\], including its equality case, remains the one unformalised input of Corollary 2.
 
 Theorem 5 is formalised in the same framework, with the numerical hypotheses checked for every Sophie Germain prime at once (no case split and no bound on q):
 
@@ -227,7 +235,7 @@ theorem PsiQ2.generalQ_sharp_of_tau (q : ℕ) (hq : q.Prime) (h5 : 5 ≤ q)
 
 where IsConfigMax q c says that c is the value of a group in one of the two families and no group in either family has a larger value; the existence of such c, and a group attaining it, are separate theorems. Lemma 6′ is psiRatio_le_of_nonnormal_cyclic_sylow and the modified Step 1 is step1_index_lt_q_mul_r. Theorem 9 is tau_lt_configMax_of_IC together with tau_lt_threshold, giving generalQ_sharp_of_IC and generalQ_sharp_of_NT_or_IC; the earlier exact equivalence between c(q) > T(q) and (NT) is configMax_gt_threshold_iff. Corollary 10 for q ≤ 10<sup>4</sup> is generalQ_sharp_of_le_10000, with (IC) certified by one explicit prime for each q. Theorem 11 is configMax_eq_two_candidates, unique_maximiser_of_sgConditionStrict and familyB_wins_iff_all_index, with the uniform inequalities sg_pair_gt_familyA_of_le and sg_pair_lt_familyA_of_ge. The single-family form of the equality case is generalQ_sharp_explicit, and its unconditional version for 11 ≤ q ≤ 1000, with the hypothesis of Theorem 11 checked by explicit prime witnesses, is generalQ_sharp_explicit_of_le_1000. The valuation arguments are familyA_ne_sg_pair and familyA_ne_familyB_of_phi10_prime, and the reduction to the infinitude of Sophie Germain primes is infinite_sophieGermain_of_forall_NT. The cases q = 5 and 7 are also stated in the unified form. The searches up to 10<sup>6</sup>, 10<sup>7</sup> and 10<sup>8</sup> are scripts and are not part of the Lean development. All of these depend only on Lean’s standard axioms.
 
-Code: github.com/Alby2007/mapematics, folder lean/PsiQ2, tag brief-28, Lean v4.36.0, mathlib commit fc4f59e. The build was reproduced from a clean checkout on a second machine.
+Code: github.com/Alby2007/mapematics-gt, folder lean/PsiQ2, tag gt-brief-02, Lean v4.36.0, mathlib commit fc4f59e; the group-theory development continues in this repository, forked from github.com/Alby2007/mapematics at tag brief-28. The build was reproduced from a clean checkout on a second machine.
 
 ## 7. How the result was found
 
