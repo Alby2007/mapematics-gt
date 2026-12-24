@@ -15,6 +15,7 @@ import PsiQ2.General.SylowIndexFour
 import PsiQ2.General.SylowIndexQ
 import PsiQ2.General.PrimeIndex
 import PsiQ2.General.EqualityTools
+import PsiQ2.General.HLMArithmetic
 import PsiQ2.Parametric.Hypotheses
 import PsiQ2.Parametric.HypothesesV4
 import PsiQ2.Parametric.Bounds
