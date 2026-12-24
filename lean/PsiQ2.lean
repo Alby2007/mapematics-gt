@@ -6,6 +6,7 @@ import PsiQ2.General.CoprimeActions
 import PsiQ2.General.SylowSmallIndex
 import PsiQ2.General.Statements
 import PsiQ2.General.SemidirectIdentities
+import PsiQ2.General.SemidirectLemma24
 import PsiQ2.General.PrimeIndexArithmetic
 import PsiQ2.General.CyclicMaximality
 import PsiQ2.General.NonNormalSylow
@@ -13,6 +14,7 @@ import PsiQ2.General.NonNormalSylowGeneral
 import PsiQ2.General.CyclicPrimeDrop
 import PsiQ2.General.SylowIndexFour
 import PsiQ2.General.SylowIndexQ
+import PsiQ2.General.PrimeIndexCase3
 import PsiQ2.General.PrimeIndex
 import PsiQ2.General.EqualityTools
 import PsiQ2.General.HLMArithmetic

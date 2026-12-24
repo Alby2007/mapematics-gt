@@ -1,5 +1,6 @@
 import PsiQ2.Equality
 import PsiQ2.General.HLMOddDescent
+import PsiQ2.General.SemidirectLemma24
 import PsiQ2.Parametric.SophieGermain
 import PsiQ2.Parametric.Q7
 import PsiQ2.Parametric.Q17
