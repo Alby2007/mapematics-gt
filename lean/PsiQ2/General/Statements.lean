@@ -65,6 +65,26 @@ def Thm9Statement : Prop :=
   ∀ {H : Type u} [Group H] [Fintype H], ¬ IsCyclic H →
     psiRatio H ≤ hlmF ((Fintype.card H).minFac : ℚ)
 
+/-- **H_Thm9_odd.** Herzog, Longobardi and Maj, arXiv:1901.09662, Theorem 4
+(the inequality half; restated as Theorem 9 of arXiv:1905.12291), scoped to
+odd-order groups:
+
+"`G` non-cyclic of odd order, smallest prime `q` ⇒ `ψ′(G) ≤ f(q)`, where
+`f(x) = (x⁴+x³−x²+1)/(x⁵+1)`."
+
+The scoping to odd order is the consumption-driven contract of the
+group-theory track: the `q = 2` case of the published theorem passes through
+the `7/11` theorem of the 2018 exact-upper-bound paper (Theorem 1 of
+arXiv:1901.09662, proved in [12] there), which is unformalized and never
+consumed by the project.  The equality classification (Proposition 7 of
+arXiv:1901.09662) is likewise not part of this statement.  Apart from the
+odd-order scoping, the encoding matches `Thm9Statement` exactly: no
+mathematical strengthening or weakening is intended. -/
+def Thm9StatementOdd : Prop :=
+  ∀ {H : Type u} [Group H] [Fintype H], ¬ IsCyclic H →
+    ¬ 2 ∣ Fintype.card H →
+    psiRatio H ≤ hlmF ((Fintype.card H).minFac : ℚ)
+
 /-- **H_Thm31.** Herzog, Longobardi and Maj, Comm. Algebra 47 (2019),
 Theorem 3.1, as invoked in the draft:
 
