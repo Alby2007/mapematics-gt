@@ -19,6 +19,7 @@ import PsiQ2.General.PrimeIndex
 import PsiQ2.General.EqualityTools
 import PsiQ2.General.HLMArithmetic
 import PsiQ2.General.HLMTheoremAArithmetic
+import PsiQ2.General.HLMLemma25
 import PsiQ2.General.HLMPrimePower
 import PsiQ2.General.HLMOddDescent
 import PsiQ2.Parametric.Hypotheses
