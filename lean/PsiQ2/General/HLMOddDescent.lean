@@ -868,9 +868,17 @@ theorem hlm_thm9odd_aux : ∀ bound : ℕ,
 
 /-- The odd-order Herzog–Longobardi–Maj second-maximal inequality
 (`Thm9StatementOdd`), proved: for every non-cyclic group `H` of odd order,
-`psiRatio H ≤ hlmF q` where `q` is the least prime divisor of `|H|`.  This is
-[4] Theorem 4/5 scoped to odd `q`, assembled by strong induction on a bound
-for the largest prime divisor (the cardinality itself). -/
+`psiRatio H ≤ hlmF q` where `q` is the least prime divisor of `|H|`.
+
+This is Herzog–Longobardi–Maj [4] (arXiv:1901.09662), Theorem 4 — the
+inequality half, restated in [5] as Theorem 9 — scoped to odd-order groups;
+the `q = 2` case passes through the unformalized `7/11` theorem of the 2018
+paper and is not part of this statement, and neither is the equality
+classification (Proposition 7 of [4]).  The theorem is **unconditional**: it
+has no premises beyond those displayed in `Thm9StatementOdd`, and its proof
+uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`,
+assembled by strong induction on a bound for the largest prime divisor (the
+cardinality itself). -/
 theorem thm9StatementOdd_proved : Thm9StatementOdd := by
   intro H hGrp hFin hnc hodd
   exact hlm_thm9odd_aux (Fintype.card H) hnc hodd (fun r hr hrdvd => by

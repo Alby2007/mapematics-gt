@@ -256,6 +256,7 @@ HEADLINE PsiQ2.summable_inv_sophieGermain | premises=[] | other=[] | axioms=[Cla
 HEADLINE PsiQ2.survivor_almostPrime | premises=[] | other=[LE.le, PsiQ2.sgSurvivor] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.switchedDistribution_of_siegelWalfisz | premises=[PsiQ2.siegelWalfisz_obligation] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.tau_mul_le | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
+HEADLINE PsiQ2.thm9StatementOdd_proved | premises=[] | other=[] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.truncatedSelbergDenominator_ge_family | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.truncatedSelbergDenominator_ge_family_closed | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
 HEADLINE PsiQ2.truncatedSelbergDenominator_ge_log_sq | premises=[] | other=[LE.le] | axioms=[Classical.choice, Quot.sound, propext]
@@ -527,6 +528,7 @@ HEADLINE_CLOSURE PsiQ2.summable_inv_sophieGermain | assumed=[] | proved=[] | ins
 HEADLINE_CLOSURE PsiQ2.survivor_almostPrime | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.switchedDistribution_of_siegelWalfisz | assumed=[PsiQ2.siegelWalfisz_obligation] | proved=[PsiQ2.switchedDistribution_obligation] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.tau_mul_le | assumed=[] | proved=[] | inside=[] | unjustified=[]
+HEADLINE_CLOSURE PsiQ2.thm9StatementOdd_proved | assumed=[] | proved=[PsiQ2.Thm9StatementOdd] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.truncatedSelbergDenominator_ge_family | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.truncatedSelbergDenominator_ge_family_closed | assumed=[] | proved=[] | inside=[] | unjustified=[]
 HEADLINE_CLOSURE PsiQ2.truncatedSelbergDenominator_ge_log_sq | assumed=[] | proved=[] | inside=[] | unjustified=[]
@@ -553,6 +555,7 @@ HYP PsiQ2.SGInfinite | kind=statement | status=reduced
 HYP PsiQ2.SmallConductor.corollary13_4_obligation | kind=obligation | status=reduced
 HYP PsiQ2.Thm31Statement | kind=statement | status=proved
 HYP PsiQ2.Thm9Statement | kind=statement | status=open
+HYP PsiQ2.Thm9StatementOdd | kind=statement | status=proved
 HYP PsiQ2.additiveToCharacterTransfer_obligation | kind=obligation | status=proved
 HYP PsiQ2.almostPrimeDistribution_obligation | kind=obligation | status=reduced
 HYP PsiQ2.bilinearDistribution_obligation | kind=obligation | status=open
@@ -593,6 +596,7 @@ HYP_CONCLUDED_BY PsiQ2.SmallConductor.corollary13_4_obligation | PsiQ2.MoebiusPN
 HYP_CONCLUDED_BY PsiQ2.SmallConductor.corollary13_4_obligation | PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2 | premises=[PsiQ2.MoebiusProgressions.theorem13_2_obligation, PsiQ2.siegelWalfisz_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.SmallConductor.corollary13_4_obligation | PsiQ2.MoebiusProgressions.corollary13_4_of_theorem13_2_and_primeInput | premises=[PsiQ2.MoebiusProgressions.primeInputForThm13_2, PsiQ2.MoebiusProgressions.theorem13_2_obligation] | other=[]
 HYP_CONCLUDED_BY PsiQ2.Thm31Statement | PsiQ2.thm31Statement_proved | premises=[] | other=[]
+HYP_CONCLUDED_BY PsiQ2.Thm9StatementOdd | PsiQ2.thm9StatementOdd_proved | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.additiveToCharacterTransfer_obligation | PsiQ2.additiveToCharacterTransfer_holds | premises=[] | other=[]
 HYP_CONCLUDED_BY PsiQ2.almostPrimeDistribution_obligation | PsiQ2.ChenDistributionInputs.almostPrimeDist | premises=[] | other=[bundle:PsiQ2.ChenDistributionInputs]
 HYP_CONCLUDED_BY PsiQ2.characterLargeSieve_obligation | PsiQ2.characterLargeSieve_holds | premises=[] | other=[]

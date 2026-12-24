@@ -1,5 +1,20 @@
 # The two unformalised dependencies of Corollary 2 — extraction and consumption map
 
+> **Status note (2026-12-24, gt-brief-02).** The §4.5 gt-brief-02 gap list is
+> **discharged**: `Thm9StatementOdd` — the odd-order form of [4]'s
+> second-maximal inequality extracted in §2.4 — is machine-checked as
+> `thm9StatementOdd_proved` in `lean/PsiQ2/General/HLMOddDescent.lean`,
+> unconditional, with axiom audit exactly `[propext, Classical.choice,
+> Quot.sound]`. The step-by-step correspondence is recorded in the
+> gt-brief-02 report; the module layer is `General/HLMArithmetic.lean` (the
+> Step-3/4/9/11 certificates), `General/HLMPrimePower.lean` (the Step-3 coset
+> count) and `General/HLMOddDescent.lean` (the descent assembly and final
+> theorem), frozen at tag `gt-brief-02`. What remains open for the track is
+> exactly the gt-brief-03 gap list of §4.5 — `burnside_smallest_prime_exact`,
+> the `hlm_lemma25` package, `sylow_minFac_nonnormal_forces_coprime_action`
+> and the modular deduction — none of which gt-brief-02 needed. The note is
+> additive; the extraction below is unchanged.
+
 **gt-brief-01, 2026-12-23. First living extraction document of the
 group-theory track.** This document extracts, at the completeness standard
 of the sieve track's extraction briefs, the two cited-but-unformalised

@@ -96,6 +96,26 @@ estimate for a small-index cyclic subgroup, with numerical coefficient `K`
 `General/SylowIndexQ.lean` is Step 1″, the widened form of Step 1′ treating
 cyclic subgroups of index below `q r`, used by the v4 hypothesis framework.
 
+`General/HLMArithmetic.lean` is the arithmetic certificate layer of the
+Herzog–Longobardi–Maj second-maximal bound (gt-brief-02): the Step-3, Step-4,
+Step-9 and Step-11 rational comparisons of [4] Proposition 6 at integer odd
+primes, the `hlmF` unpacking, and the monotonicity certificates the descent
+consumes. It is purely arithmetic and depends only on the cyclic estimates.
+
+`General/HLMPrimePower.lean` is Step 3 of the same proof: for a non-cyclic
+`q`-group (`q` odd) with a cyclic subgroup of index exactly `q`, the coset
+count gives `psiRatio G ≤ hlmF q`. It depends on `HLMArithmetic` and
+`SylowSmallIndex`.
+
+`General/HLMOddDescent.lean` is the descent assembly and the odd-order
+theorem itself: the Step-2 averaging argument, the large-prime descent
+through the normal cyclic Sylow subgroup and its cyclic coprime complement,
+the strict semidirect ratio estimate of Step 8 with the Step-9/Step-10 ratio
+bounds, and the strong induction on the largest prime divisor closing
+`thm9StatementOdd_proved : Thm9StatementOdd` — unconditional, standard axioms.
+It depends on `HLMPrimePower`, `CyclicMaximality`, `CyclicPrimeDrop` and
+`Statements`.
+
 ## Parametric
 
 `Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundles
