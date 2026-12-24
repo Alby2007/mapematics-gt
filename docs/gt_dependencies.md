@@ -724,9 +724,16 @@ to the non-cyclic `⟨a⟩×⟨b⟩` gives
 `ψ(|⟨a⟩×⟨b⟩|)ψ(⟨y⟩) = ψ(|G|)` by coprimality, both factors cyclic of
 coprime order — and since `p₂ ≥ 5`, Lemma 2.1 gives `f(p₂) ≤ f(5) = 121/521`.
 Thus `ψ(G) < (121/521)ψ(|G|) < (85/301)ψ(|G|)`, contradiction.
-**Proposition D at `q = 3` is complete.** `[status: every ingredient
-machine-checked except the Lemma-2.5 package and the opening Burnside
-decomposition]`
+**Proposition D at `q = 3` is complete.** `[status: the application of
+the `f`-bound to the exceptional group ⟨a⟩×⟨b⟩ in this branch is
+already machine-checked — `psiRatio_case3_sylow_le_hlmF` in
+`General/PrimeIndexArithmetic.lean` is exactly this instance
+(`psi P / psiC (r^α) ≤ hlmF r` at `r ≥ 5`); what remains unformalised
+in Proposition D is: the opening-step application of [4]'s bound to `M`
+(D3.1 — the general odd-`q` inequality, gt-brief-02's target), the
+Lemma-2.5 package, the opening Burnside decomposition, the
+complement-normalisation chain, the modular deduction, and the
+certificates of rows 8/15]`.
 
 #### 3.4.2 Proposition D at `q > 3` [pp. 9–10]
 
@@ -909,7 +916,7 @@ pieces exclusive to `q > 3` are marked.
 | 3 | averaging over `G` for a large-order element | D3.2/E3.2 | **machine-checked** — the `exists_zpowers_index_lt_*` family (`General/SylowIndexFour.lean`, `General/SylowIndexQ.lean`, `exists_zpowers_index_lt_maxPrimeFac_of_psiC_le` in `General/CyclicMaximality.lean`), which bundles the T1 scaling, the averaging, and the index conversion in one |
 | 4 | Sylow congruence, odd-order excludes `1 + p₂` | D3.3/E3.3 | **machine-checked pattern** — General/SylowSmallIndex.lean |
 | 5 | AAI Corollary B, equality iff central | E3.3 | **machine-checked** — psi_le_mul_complement_and_eq_iff_centralizer |
-| 6 | [4]'s `f`-bound (Theorem 4 of [4] = Theorem 9 of [5]) | D3.1/E3.1, D3.4/E3.4 | **the WS2-extracted input — the mission's core gap, unformalised** |
+| 6 | [4]'s `f`-bound (Theorem 4 of [4] = Theorem 9 of [5]) | D3.1/E3.1, D3.4/E3.4 | **the WS2-extracted input — the mission's core gap, unformalised** — with one honest exception: the exceptional-configuration instance `psiRatio_case3_sylow_le_hlmF` (`General/PrimeIndexArithmetic.lean`) is already machine-checked, covering the D3.4/E3.4 application to `⟨a⟩×⟨b⟩`; the gap is the general inequality needed at the opening step for `M` |
 | 7 | `f` decreasing down to `f(5)` at integers `≥ 5` | D3.1, Dq.x | **machine-checked in exactly the needed form** — `hlmF_le_121_521`; every mission-critical application is a comparison down to `f(5)` at a prime `r ≥ 5`; general monotonicity belongs only to the orphaned `q > 3` material |
 | 8 | `121/521 < 85/301` | D3.1/E3.1, E3.4 | **certificate work, zero machinery** — `hlmF 5 = 121/521` (`hlmF_five`) and the endpoint monotonicity `hlmF_le_121_521` are machine-checked in `General/CyclicArithmetic.lean`, but the numeral comparison with `85/301` is not currently a named lemma anywhere (`85/301` appears nowhere in the development, exactly because Theorem A is unformalised); it is a one-line `norm_num` |
 | 9 | Lemma 2.3(6) — the exact semidirect identity, T2 | inside Lemma 2.5 | **machine-checked** — psi_eq_of_isComplement_and_fixedPointFree |
@@ -1051,7 +1058,7 @@ it is **already machine-checked**. The step map:
 | D3.1/E3.1 | direct-product exclusion via **[4]'s bound** | this is the coupling — Brief-A output consumed here |
 | D3.2/E3.2 | T1 + averaging | machine-checked, as above |
 | D3.3/E3.3 | normal-Sylow branch: descent, induction, the complement-normalisation chain, modular deduction `p₂ ≡ 1 (mod 3)`, Lemma 2.5 closure | descent machine-checked; **the complement-normalisation chain, the modular deduction, and Lemma 2.5 are the genuinely new glue** — see §4.4, §4.5 |
-| D3.4/E3.4 | prime-index branch: T4 trichotomy, T5 strictness | **both machine-checked** — `thm31Statement_proved`, `lemma24Statement_proved` |
+| D3.4/E3.4 | prime-index branch: T4 trichotomy, T5 strictness, the exceptional-case `f`-instance | **all machine-checked** — `thm31Statement_proved`, `lemma24Statement_proved`, and `psiRatio_case3_sylow_le_hlmF` for the exceptional instance of [4]'s bound |
 | E3.0 | extremal count `ψ(C₇ ⋊ C₃) = 85` | **machine-checked in generality** — `psiRatio_group_formula`; the numeric instantiation to `85`/`301` is certificate work, not a named fact |
 | E3.3-end | final form `C_{5^c} × (C₇ ⋊ C₃)`: trivial/faithful splitting of the complement's action | glue on the machine-checked dichotomy (`mulAut_trivial_or_fixedPointFree`) and the extremal uniqueness machinery (`semidirect_primePrime_unique_of_cyclic`) |
 
