@@ -914,7 +914,7 @@ pieces exclusive to `q > 3` are marked.
 | 10 | Lemma 2.3(7) — trivial-or-fixed-point-free dichotomy | D3.3/E3.3, the modular step | **machine-checked** — `mulAut_trivial_or_fixedPointFree` in `General/CoprimeActions.lean` |
 | 11 | Lemma 2.8 of [13]: `λ(p) ≤ λ(p^α)` for `λ(k) = ψ(k)/k`, strict for `α > 1` — the equality propagation of Lemma 2.5 | inside Lemma 2.5 | **NOT machine-checked — elementary new certificate work, honestly reclassified**: the unnormalised monotonicity `psiC_prime_pow_mono` exists in `General/CyclicArithmetic.lean`, but the normalised ratio comparison does not; it unrolls on the machine-checked closed form `psiC_prime_pow` as follows: `psiC(p^α)/p^α ≥ psiC(p)/p` cross-multiplies to `p(p^{2α+1}+1) ≥ p^α(p³+1)`, whose difference factors exactly as `p^{2α+2} + p − p^{α+3} − p^α = p(p^{α−1}−1)(p^{α+2}−1)` — non-negative for `α ≥ 1` and strictly positive for `α > 1`, which is exactly the equality-propagation certificate gt-brief-03 needs. On the gap list as part of the `hlm_lemma25` package — glue, not machinery |
 | 12 | cyclic divisor drop `ψ(Z)/ψ(F) ≤ 1/(q²−q+1)` | inside Lemma 2.5 | **machine-checked** — psiC_div_le_inv_quad_of_prime_dvd_div |
-| 13 | **Lemma 2.5 as a packaged lemma** — `g_q(p)` bound incl. its equality propagation (`α = 1` at equality) | D3.3/E3.3 — the quantitative heart | **NOT yet packaged in the project** — all ingredients machine-checked except the package itself and the modular glue; this is the mission's first-order obligation |
+| 13 | **Lemma 2.5 as a packaged lemma** — `g_q(p)` bound incl. its equality propagation (`α = 1` at equality) | D3.3/E3.3 — the quantitative heart | **NOT yet packaged in the project** — ingredients: rows 9 and 12 machine-checked, row 11 elementary new certificates; the package assembly itself is the mission's first-order obligation |
 | 14 | the modular deduction: nontrivial order-3 action ⇒ `3 ∣ |Aut C_{p₂^a}|` ⇒ `p₂ ≡ 1 (mod 3)` | D3.3/E3.3 | **elementary new glue** — `(Z/p₂^aZ)×` cardinality machine-checked in mathlib; the extraction into a contradiction is glue, not machinery |
 | 15 | `g₃(7) = 85/301` and `g₃` decreasing in the second argument | D3.3/E3.3 | **endpoint arithmetic, elementary** — the general `g_q` monotonicity is calculus in the paper but finite arithmetic in use |
 | 16 | Theorem 3.1 of [13] — the prime-index trichotomy, T4 | D3.4/E3.4 | **machine-checked** — `thm31Statement_proved` in `General/PrimeIndex.lean`, used in Step 4 |
@@ -1279,6 +1279,10 @@ gt-brief-02** (`Thm9StatementOdd`):
   order-3 action on `C_{p^a}` gives `3 ∣ p − 1`.
 - `gq3_antitone` / `gq3_at_seven` — `g₃` decreasing in the second argument
   at integer points, with `g₃(7) = 85/301` (certificate work).
+- `hlmF_five_lt_85_301` — the numeral certificate `121/521 < 85/301`:
+  one-line `norm_num`, named here because the mission-critical path uses
+  it in both propositions and `85/301` appears nowhere else in the
+  development yet.
 - `hlm_propD_q3` / `hlm_propE_q3` — the two propositions as named
   intermediate theorems (the brief's architecture follows the paper's).
 - `extremal_split_cyclic_complement` — the final form: from the equality
