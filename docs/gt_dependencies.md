@@ -750,8 +750,9 @@ Nat.exists_prime_lt_and_le_two_mul]`
 **Dq.3 (case `p₂ ∤ [G : ⟨x⟩]`).** As at `q = 3`: `P` normal cyclic Sylow,
 `G/P` cyclic by induction (the quotient inherits `qm₁` with `(m₁,q) = 1`),
 `G = P ⋊ F`, `F` cyclic, `q ∣ |F|`; `C` not normal forces the order-`q`
-subgroup of `F` to act nontrivially, hence fixed-point-freely by Lemma
-2.3(7), so `p₂ ≡ 1 (mod q)`, `p₂ ≥ q₁` and `g_q(p₂) ≤ g_q(q₁)`. Lemma 2.5
+subgroup of `F` to act nontrivially — by the same complement-normalisation
+chain spelled out in D3.3, mutatis mutandis — hence fixed-point-freely by
+Lemma 2.3(7), so `p₂ ≡ 1 (mod q)`, `p₂ ≥ q₁` and `g_q(p₂) ≤ g_q(q₁)`. Lemma 2.5
 then gives `ψ(G)/ψ(|G|) ≤ g_q(p₂) ≤ g_q(q₁) < f(p)` — the last inequality
 being **Proposition 2.2(2)**, the Bertrand-fed arithmetic pivot —
 contradiction.
@@ -874,7 +875,8 @@ non-cyclic: Proposition D forces equality, `P` central, `G = P × F`;
 induction gives `G/P = C_q × C_p × C_p × C_{k₁}` with `(k₁, p!) = 1`, and
 `G = C_{k₁|P|} × C_q × C_p × C_p` with `(k₁|P|, p!) = 1` — as required.
 If `G/P` cyclic: `G = P ⋊ F`, the order-`q` subgroup acts
-fixed-point-freely, `p₂ ≡ 1 (mod q)`, `p₂ ≥ q₁` — the paper writes `p₁`
+fixed-point-freely (same complement-normalisation chain as D3.3,
+see §3.4.1), `p₂ ≡ 1 (mod q)`, `p₂ ≥ q₁` — the paper writes `p₁`
 for `q₁` here — and Lemma 2.5 gives
 `ψ(G)/ψ(|G|) ≤ g_q(p₂) ≤ g_q(q₁) < f(p)` by Proposition 2.2(2) —
 **strict** inequality, contradicting the equality assumption. Note the
