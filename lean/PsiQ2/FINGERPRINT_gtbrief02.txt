@@ -1,6 +1,6 @@
 # PsiQ2 statement fingerprint
 # pretty printing: width 100, pp.universes=true, pp.explicit=false, pp.notation=true
-# entries: 4887
+# entries: 4888
 @@DECL PsiQ2.AAIStatement
 Prop
 @@VALUE
@@ -89656,6 +89656,16 @@ Eq.{1} (PsiQ2.psiC 1) 1
         LE.le.{0} (PsiQ2.psiC (HPow.hPow.{0, 0, 0} p b)) (PsiQ2.psiC (HPow.hPow.{0, 0, 0} p a))
 @@END
 @@DECL PsiQ2.psiC_prime_pow_rat
+∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (n : ℕ),
+      Eq.{1} (↑(PsiQ2.psiC (HPow.hPow.{0, 0, 0} p n)))
+        (HDiv.hDiv.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HPow.hPow.{0, 0, 0} (↑p) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) 1)) 1)
+          (HAdd.hAdd.{0, 0, 0} (↑p) 1))
+@@END
+@@DECL PsiQ2.psiC_prime_pow_rat_closed
 ∀ {q : ℕ},
   Nat.Prime q →
     ∀ (k : ℕ),

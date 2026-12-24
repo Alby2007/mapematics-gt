@@ -127,8 +127,11 @@ lemma psi_primepow_le_of_index_eq {G : Type*} [Group G] [Fintype G]
   exact Nat.add_le_add_left houtle _
 
 
-/-- The rational closed form of `psiC` at a prime power. -/
-lemma psiC_prime_pow_rat {q : ℕ} (hq : q.Prime) (k : ℕ) :
+/-- The rational closed form of `psiC` at a prime power.  The same statement
+exists as `psiC_prime_pow_rat` in `Parametric/SophieGermain.lean` (frozen at
+Brief 23); this is the `General`-layer copy, since `General` cannot import the
+parametric layer. -/
+lemma psiC_prime_pow_rat_closed {q : ℕ} (hq : q.Prime) (k : ℕ) :
     (psiC (q ^ k) : ℚ) = ((q : ℚ) ^ (2 * k + 1) + 1) / (q + 1) := by
   have h := psiC_prime_pow hq k
   have hQ : ((q : ℚ) + 1) * (psiC (q ^ k) : ℚ) = (q : ℚ) ^ (2 * k + 1) + 1 := by
@@ -156,7 +159,7 @@ lemma hlm_primepower_count_eq {q a : ℕ} (hq : q.Prime) (ha : 1 ≤ a) :
     rw [this, pow_succ]
     ring
   -- psiC closed form
-  have hf1 := psiC_prime_pow_rat hq (a - 1)
+  have hf1 := psiC_prime_pow_rat_closed hq (a - 1)
   -- power identities
   have hp1 : (q:ℚ) ^ (2 * (a - 1) + 1) = ((q:ℚ) ^ a) ^ 2 / q := by
     have h2a : 2 * (a - 1) + 1 + 1 = 2 * a := by omega
@@ -201,7 +204,7 @@ lemma hlm_primepower_count_eq {q a : ℕ} (hq : q.Prime) (ha : 1 ≤ a) :
 right-hand factor `(q·n²+1)/(q+1)` is exactly `psiC (q^a)`. -/
 lemma hlm_primepower_psiC_eq {q a : ℕ} (hq : q.Prime) :
     (psiC (q ^ a) : ℚ) = ((q:ℚ) * ((q:ℚ) ^ a) ^ 2 + 1) / (q + 1) := by
-  rw [psiC_prime_pow_rat hq a]
+  rw [psiC_prime_pow_rat_closed hq a]
   have hpow : (q:ℚ) ^ (2 * a + 1) = q * ((q:ℚ) ^ a) ^ 2 := by
     have e1 : (q:ℚ) ^ (2 * a + 1) = (q:ℚ) ^ (2 * a) * q := by
       rw [pow_add (q:ℚ) (2 * a) 1, pow_one]
