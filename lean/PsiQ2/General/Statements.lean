@@ -1,5 +1,6 @@
 import PsiQ2.General.CyclicArithmetic
 import PsiQ2.General.PrimeIndexCase3
+import PsiQ2.Parametric.PrimePrimeExtremal
 import Mathlib.GroupTheory.Nilpotent
 import Mathlib.GroupTheory.Complement
 
@@ -64,6 +65,32 @@ def Thm9StatementOdd : Prop :=
   ∀ {H : Type u} [Group H] [Fintype H], ¬ IsCyclic H →
     ¬ 2 ∣ Fintype.card H →
     psiRatio H ≤ hlmF ((Fintype.card H).minFac : ℚ)
+
+/-- **Theorem A (1) at `q = 3`.** Herzog, Longobardi and Maj,
+arXiv:1905.12291, Theorem A part (1) at `q = 3`, both halves — the `85/301`
+bound with its equality classification:
+
+"`G` non-cyclic of odd order, `|G| = 3m` with `(m, 3) = 1` ⇒
+`ψ′(G) ≤ 85/301`, with equality if and only if `G` is the extremal
+prime-prime configuration at `(3, 7)` times a cyclic coprime tail."
+
+The exact-division hypothesis `¬ 9 ∣ Fintype.card H` — `n = 3m` with
+`(m, 3) = 1` — is load-bearing, entering at the opening Burnside
+decomposition and at the quotient inheritance inside the induction; its
+failure at `9 ∣ n` is the subject of the project's own Theorem 1.  The
+extremalness predicate `IsPrimePrimeExtremalAt 3 7` unpacks to
+`H ≃* E.group × cyclicZMod m` with `E` a faithful `C₇ ⋊ C₃` configuration
+and `m.Coprime (3 * 7)` — for the odd `m` at hand exactly the paper's
+`(m₁, 42) = 1`.  Non-cyclicity, not non-nilpotence, is the theorem's own
+hypothesis.  Theorem A part (2), Corollaries B/C, and the `q > 3` material
+are not part of this statement. -/
+def HlmTheoremAQ3Statement : Prop :=
+  ∀ {H : Type u} [Group H] [Fintype H], ¬ IsCyclic H →
+    ¬ 2 ∣ Fintype.card H →
+    (Fintype.card H).minFac = 3 →
+    ¬ 9 ∣ Fintype.card H →
+    psiRatio H ≤ 85 / 301 ∧
+      (psiRatio H = 85 / 301 ↔ IsPrimePrimeExtremalAt 3 7 H)
 
 /-- **H_Thm31.** Herzog, Longobardi and Maj, Comm. Algebra 47 (2019),
 Theorem 3.1, as invoked in the draft:
