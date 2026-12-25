@@ -116,6 +116,35 @@ bounds, and the strong induction on the largest prime divisor closing
 It depends on `HLMPrimePower`, `CyclicMaximality`, `CyclicPrimeDrop` and
 `Statements`.
 
+`General/HLMTheoremAArithmetic.lean` is the arithmetic certificate layer of
+HLM Theorem A at `q = 3` (gt-brief-03): the `g₃` comparisons (`gq3_at_seven`,
+`gq3_antitone`), the prime-power ratio certificates and the `hlmF` bounds the
+classification consumes, including `hlmF_le_121_521` covering every
+`f`-comparison on the mission-critical path. It is purely arithmetic.
+
+`General/HLMLemma25.lean` is HLM Lemma 2.5 with equality propagation
+(`hlm_lemma25`): the quantitative semidirect bound `psiRatio G ≤ hlmGQ q p`
+for the Burnside decomposition, with the equality case forcing `|P| = p`.
+
+`General/HLMStructuralGlue.lean` is the structural glue of gt-brief-03:
+`burnside_smallest_prime_exact` (the exact-division Burnside decomposition),
+`sylow_minFac_nonnormal_forces_coprime_action` (the centralizer has no
+3-torsion), and `hlm_modular_deduction` (the modular chain forcing
+`3 ∣ p − 1`).
+
+`General/HLMPropositionD.lean` is Proposition D at `q = 3` — the inequality
+half of Theorem A part (1): every non-cyclic group of odd order with `3`
+exactly dividing its order satisfies `psiRatio ≤ 85/301`, by strong induction
+on the cardinality within the exact-division class.
+
+`General/HLMPropositionE.lean` is Proposition E at `q = 3` and the final
+theorem: the equality classification `psiRatio = 85/301 ↔
+IsPrimePrimeExtremalAt 3 7` in both directions, and
+`hlmTheoremAQ3Statement_proved : HlmTheoremAQ3Statement` — unconditional,
+standard axioms. It depends on `HLMPropositionD`, `HLMLemma25`,
+`HLMStructuralGlue`, `HLMTheoremAArithmetic` and the parametric extremal
+assembly of `PrimePrimeClassification`.
+
 ## Parametric
 
 `Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundles

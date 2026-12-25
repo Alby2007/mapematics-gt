@@ -1,5 +1,21 @@
 # The two unformalised dependencies of Corollary 2 — extraction and consumption map
 
+> **Status note (2026-12-25, gt-brief-03).** The §4.5 gt-brief-03 gap list is
+> **discharged**: `HlmTheoremAQ3Statement` — Theorem A part (1) of [5] at
+> `q = 3`, both halves, extracted in §3.4 — is machine-checked as
+> `hlmTheoremAQ3Statement_proved` in
+> `lean/PsiQ2/General/HLMPropositionE.lean`, unconditional, with axiom audit
+> exactly `[propext, Classical.choice, Quot.sound]`. Every input the
+> extraction priced is machine-checked: the Burnside decomposition
+> (`burnside_smallest_prime_exact`), Lemma 2.5 with equality propagation
+> (`hlm_lemma25`), the coprime-action and modular-deduction glue
+> (`General/HLMStructuralGlue.lean`), Proposition D
+> (`General/HLMPropositionD.lean`) and Proposition E
+> (`General/HLMPropositionE.lean`), frozen at tag `gt-brief-03`. Theorem A
+> part (1) at `q = 3` is now fully machine-checked; the assembly of
+> Corollary 2 itself is the next brief, scoped by §4.2 with every input
+> discharged. The note is additive; the extraction below is unchanged.
+
 > **Status note (2026-12-24, gt-brief-02).** The §4.5 gt-brief-02 gap list is
 > **discharged**: `Thm9StatementOdd` — the odd-order form of [4]'s
 > second-maximal inequality extracted in §2.4 — is machine-checked as
