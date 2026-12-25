@@ -1,4 +1,4 @@
-import PsiQ2.Audit.ObligationAuditGt02
+import PsiQ2.Audit.ObligationAuditGt03
 
 /-!
 Runs the Brief 68 obligation audit, extended in Brief 69 to the headline
@@ -21,4 +21,4 @@ Herzog–Longobardi–Maj headline of `Audit/ObligationAuditGt02.lean`. From the
 `check.sh` compares the output with `PsiQ2/OBLIGATIONS_baseline.txt`.
 -/
 
-#obligation_audit_gt02
+#obligation_audit_gt03

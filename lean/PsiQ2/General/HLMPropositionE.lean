@@ -977,4 +977,21 @@ theorem hlm_propE_q3 {H : Type u} [Group H] [Fintype H]
   ⟨fun heq => hlm_propE_q3_aux (Fintype.card H) (le_refl _) hnc hodd hqmin hexact heq,
    fun hext => hlm_propE_q3_construction hext⟩
 
+/-- **HLM Theorem A part (1) at `q = 3`** — Herzog–Longobardi–Maj
+(arXiv:1905.12291, restated as Theorem A of [5]), both halves, machine-checked
+and unconditional: every non-cyclic group `H` of odd order whose smallest
+prime divisor is `3` with `9 ∤ |H|` (exact division) satisfies
+`psiRatio H ≤ 85/301`, and equality holds if and only if `H` is the
+prime-prime extremal configuration at `(3, 7)` — `C₇ ⋊ C₃` times a cyclic
+coprime tail.
+
+This proof is unconditional; it depends only on the three standard axioms
+`propext`, `Classical.choice`, `Quot.sound`.  The exact-division hypothesis is
+load-bearing in the opening Burnside decomposition and in the quotient
+inheritance inside the induction.  The `q > 3` material, Theorem A part (2),
+and Corollaries B/C are not part of this statement. -/
+theorem hlmTheoremAQ3Statement_proved : HlmTheoremAQ3Statement := by
+  intro H hGrp hFin hnc hodd hqmin hexact
+  exact ⟨hlm_propD_q3 hnc hodd hqmin hexact, hlm_propE_q3 hnc hodd hqmin hexact⟩
+
 end PsiQ2

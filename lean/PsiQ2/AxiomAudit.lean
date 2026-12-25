@@ -1,5 +1,6 @@
 import PsiQ2.Equality
 import PsiQ2.General.HLMOddDescent
+import PsiQ2.General.HLMPropositionE
 import PsiQ2.General.SemidirectLemma24
 import PsiQ2.Parametric.SophieGermain
 import PsiQ2.Parametric.Q7
@@ -310,6 +311,7 @@ import PsiQ2.Audit.ObligationAuditBrief80
 #print axioms PsiQ2.thm31_trichotomy
 #print axioms PsiQ2.thm31Statement_proved
 #print axioms PsiQ2.thm9StatementOdd_proved
+#print axioms PsiQ2.hlmTheoremAQ3Statement_proved
 
 #print axioms PsiQ2.exists_mul_add_pow_one_add
 #print axioms PsiQ2.conjugation_exponent_normal_form_of_noncommute
