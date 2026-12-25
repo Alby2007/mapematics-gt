@@ -23,6 +23,7 @@ import PsiQ2.General.HLMLemma25
 import PsiQ2.General.HLMStructuralGlue
 import PsiQ2.General.HLMPrimePower
 import PsiQ2.General.HLMOddDescent
+import PsiQ2.General.HLMPropositionD
 import PsiQ2.Parametric.Hypotheses
 import PsiQ2.Parametric.HypothesesV4
 import PsiQ2.Parametric.Bounds
