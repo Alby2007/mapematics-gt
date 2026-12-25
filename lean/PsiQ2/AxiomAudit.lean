@@ -3683,3 +3683,5 @@ beyond the project's universal baseline. -/
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief80D4
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief80D5
 #print axioms PsiQ2.ObligationAudit.headlineTheoremsBrief80
+#print axioms PsiQ2.hlmTheoremAQGt3IneqStatement_proved
+#print axioms PsiQ2.hlmCorollaryBIneqStatement_proved
