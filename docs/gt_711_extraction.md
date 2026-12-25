@@ -652,3 +652,346 @@ computation-grade — the project has `psiC` evaluable by `decide`/`norm_num`
 at concrete values. Note `ψ(C₂×C₂)` is *not* a `psiC` value — it needs the
 ψ-of-direct-product machinery on a non-cyclic group — small but real;
 priced in §5.
+
+**Attainment-only caveat, per the spec**: Proposition 2 exhibits groups
+attaining `7/11`; it does **not** classify the extremal groups. The intro's
+"see also [11]" is a cross-reference to Shen–Chen–Wu's second-maximal
+computations, not a classification theorem of this paper. No future brief
+may claim an equality classification from this source — the equality
+content of the `7/11` theorem is exactly the one family
+`C_{2k} × C₂`, nothing more.
+
+---
+
+## 4. The solvability stratum, at statement level — out of formalization scope
+
+All statements verbatim from the rendered pages; `G″` is the second derived
+subgroup throughout (verified — `pdftotext` flattens the primes).
+
+> **Theorem 6** (p. 4). Let `G` be a finite group of order `n`, `q` and `p`
+> the smallest and largest prime divisors of `n`, and suppose
+> `ψ(G) ≥ (1/(2(q−1)))ψ(C_n)`. Then `G` is solvable, the Sylow
+> `p`-subgroups of `G` contain a cyclic subgroup of index `p`, and one of:
+> (i) the Sylow `p`-subgroup `P` is cyclic and normal in `G`;
+> (ii) the Sylow `q`-subgroups are cyclic, `G` is `q`-nilpotent and
+> `G″ ≤ Z(G)`;
+> (iii) the Sylow `p`-subgroups are cyclic, `G` is `p`-nilpotent and
+> `G″ ≤ Z(G)`.
+
+> **Corollary 7** (p. 4). The conclusions hold if `ψ(G) ≥ (1/q)ψ(C_n)`.
+> Proof: `q ≤ 2(q−1)`.
+> **Corollary 8** (p. 4). The conclusions hold for `G` of odd order with
+> `ψ(G) ≥ (1/(q+1))ψ(C_n)`. Proof: `q + 1 ≤ 2(q−1)` at `q ≥ 3`.
+> **Corollary 9** (p. 4). If `G` is non-solvable or a Sylow `p`-subgroup
+> contains no cyclic subgroup of index `p`, then
+> `ψ(G) < (1/(2(q−1)))ψ(C_n) ≤ (1/q)ψ(C_n)`.
+
+> **Theorem 10** (p. 5). If `ψ(G) ≥ (3/5)nφ(n)` then `G` is solvable and
+> `G″ ≤ Z(G)`. Sharpness context printed with the statement:
+> `ψ(C₂×C₂×C₂) = 15 < (3/5)·8·4` (the condition is not necessary), and
+> `ψ(A₅) = 211 > (1/5)nφ(n) = 192` at `n = 60` — the simple group `A₅`
+> beats the `1/5` threshold, marking the boundary the `3/5` constant sits
+> above.
+
+> **Theorem 11** (p. 5). If `ψ(G) ≥ (1/q)nφ(n)` then either `G` has a
+> normal cyclic Sylow `p`-subgroup or it is solvable with a cyclic maximal
+> subgroup of index either `p` or `p + 1`.
+
+**Dependency detail** (enough that a future decision is informed; no
+line-by-line extraction):
+
+* **Theorem 6** (proof pp. 17–18): Lemma 2.1 + averaging give `[G : ⟨x⟩] < 2p`;
+  solvability first by induction on the number of primes — the index-`p`
+  case through Proposition 2.4 (hence Herstein), the non-normal case
+  through `[G : N_G(P)] = p + 1`, `[N_G(P) : ⟨x⟩] < 2p/(p+1) < 2` forcing
+  `N_G(P) = ⟨x⟩` cyclic maximal, again 2.4. Then Proposition 2.5 gives the
+  trichotomy skeleton; case (ii) cites **"Theorem 10.1.9 in [5]"** for the
+  `q`-nilpotence of groups with cyclic Sylow `q`-subgroups at the smallest
+  prime — *extraction anomaly, recorded honestly*: internal [5] is the
+  Jafarian Amiri–Amiri JPAA 2014 article, whose theorems are not numbered
+  in chapter-decimal style; a reference of the form "Theorem 10.1.9" is
+  textbook numbering, and the standard source is Robinson [10], whose
+  10.1.9 is exactly this smallest-prime cyclicity-nilpotence theorem.
+  Almost certainly a bibliographic slip for [10]; either way it is an
+  external input, and the theorem itself (cyclic Sylow at the smallest
+  prime ⟹ nilpotent complement exists) is classical. Case (iii) closes
+  through `N_G(P) = C_G(P)` and **Burnside's `p`-nilpotence theorem** —
+  machine-checked nowhere in the project, though mathlib has the normal
+  complement machinery in parts.
+* **Corollaries 7–9**: numeral comparisons only.
+* **Theorem 10** (proof pp. 18–20): Lemma 2.1 + averaging + Proposition 2.5
+  iterated through a tower `G = P₁ ⋊ (P₂ ⋊ (⋯ (P_t ⋊ K)))` of normal
+  cyclic Sylow subgroups at decreasing primes `p₁ > p₂ > ⋯ > p_t > 3`,
+  with the multiplicative error control
+  `∏ (pᵢ²−1)/(pᵢ²+1) > 5/6` — **exactly the Ramanujan stratum** (Lemma 2.8,
+  hence Proposition 2.7, hence the infinite Euler product `= 5/2` cited
+  through Le Lionnais [8]). The terminal `K` is a `(2,3)`-group handled by
+  Propositions 2.4 and 2.6 — hence Herstein and the Robinson 2-group
+  classification both enter here. The final centrality induction closes
+  `G″ ≤ Z(G)` through the nested semidirect structure (the printed chain:
+  `G' = H'[P₁, H]` with `H″ ≤ Z(H)` inductively and `[P₁, H] ≤ C_G(P₁)`
+  since `P₁` is cyclic, both factors central).
+* **Theorem 11** (proof p. 20, five lines): Lemma 2.1 + averaging +
+  Proposition 2.5 directly — `[G : ⟨x⟩] < (q/(q−1))p ≤ 2p` since
+  `q/(q−1) ≤ 2`.
+
+**Why this stratum is orphaned for the project** — one honest paragraph:
+nothing in the mission or the completeness programme consumes any of it
+(the `7/11` core does not touch it, as verified line by line in §3); its
+external inputs are the heaviest in the paper (Herstein's 1958 theorem, the
+Robinson 2-group classification, Burnside's normal-complement theorem,
+and — worst of all — an analytic infinite Euler product with no
+finite-certificate reduction anywhere in the literature chain the paper
+uses); and the results themselves are solvability criteria, a different
+mathematical genre from the ψ-extremal bounds the project formalizes. The
+Ramanujan product alone would be an analytic-number-theory formalization
+project larger than the entire upper-bound core. **Marked out of
+formalization scope, permanently unless the project's scope changes.**
+
+---
+
+## 5. The consumption map, reuse inventory, costing, and gap list
+
+### 5.1. The consumption driver, typed
+
+The unscoped statement exists verbatim in `General/Statements.lean` (l. 46):
+
+```
+def Thm9Statement : Prop :=
+  ∀ {H : Type u} [Group H] [Fintype H], ¬ IsCyclic H →
+    psiRatio H ≤ hlmF ((Fintype.card H).minFac : ℚ)
+```
+
+— **no parity hypothesis**: the inequality of [4]'s Theorem 9 claimed for
+*all* finite groups. This is what [4]'s Proposition 6 needs at the `q = 2`
+exclusion step, and it is currently unproved in the project — the mission
+proved only `Thm9StatementOdd` (the odd-order form, frozen as
+`thm9StatementOdd_proved`).
+
+**The assembly arithmetic, verified against the code**: `hlmF` is defined
+at `General/CyclicArithmetic.lean` l. 597 as
+`hlmF x = (x⁴ + x³ − x² + 1)/(x⁵ + 1)`. At `x = 2`:
+`(16 + 8 − 4 + 1)/(32 + 1) = 21/33 = 7/11` — **exactly** the `7/11` of
+Theorem 1. So the unscoped statement decomposes:
+
+* `minFac = 2` (even order): `hlmF 2 = 7/11`, and the required bound
+  `psiRatio H ≤ 7/11` is **exactly Theorem 1** of this paper, restated in
+  ratio form — since `psiRatio H = psi H / psiC n`, the paper's
+  `ψ(G) ≤ (7/11)ψ(C_n)` is the project inequality verbatim. One
+  `norm_num`-grade certificate (`hlmF_two : hlmF 2 = 7/11`) plus the
+  rewrite.
+* `minFac` odd (odd order): `thm9StatementOdd_proved`, machine-checked,
+  frozen at `gt-brief-02` — applies verbatim.
+
+The case split `2 ∣ n ∨ ¬ 2 ∣ n` is exhaustive and decidable, and
+`minFac n = 2` exactly when `2 ∣ n` for `n ≥ 2`; the small orders are no
+exception because a non-cyclic `H` has `n ≥ 4`, so `minFac` is
+well-defined throughout. The assembly is therefore:
+
+**Target, paper-level scoping only** (no Lean registration here):
+with `Hlm711Statement : Prop` defined as
+`∀ {H} [Group H] [Fintype H], ¬ IsCyclic H → psiRatio H ≤ 7/11`
+(Theorem 1 in ratio form), the unscoped `Thm9Statement` is
+`minFac`-case-split assembly: even case `hlmF_two ▸ hlm711`, odd case
+`thm9StatementOdd_proved`. Priced at roughly 30–80 lines of glue *after*
+the `7/11` theorem exists — the gt-brief-04 assembly analogue (106 lines
+for a harder decomposition) is the calibration. **This is the entire point
+of formalizing the paper**: the unscoped `Thm9Statement` is the mission's
+only known incomplete honesty surface, and this paper is exactly its
+missing input.
+
+### 5.2. The reuse inventory — machine-checked status, verified against the codebase
+
+Every entry verified by direct inspection at the gt-brief-05 freeze, not
+memory. "MC" = machine-checked and frozen.
+
+| Core ingredient | Status | Location / gap |
+|---|---|---|
+| ψ-multiplicativity over coprime direct products | **MC, parity-free** | `psi_prod_of_coprime`, `General/EqualityTools.lean` l. 82 |
+| Prime-power ψ formula `(p+1)ψ(C_{p^a}) = p^{2a+1}+1` | **MC, all primes incl. 2** | `psiC_prime_pow`, `CyclicArithmetic.lean` l. 19 |
+| `ψ(C_n) ≥ (2/(p+1))n²` (Lemma 2.9(2)) | **MC sharper, parity-free** — `minFac·n²/(maxPrimeFac+1) ≤ psiC n` | `psiC_lower`, `CyclicArithmetic.lean` l. 392 |
+| The telescoping `∏ pᵢ/(pᵢ+1) ≥ …` | **MC, sharper minFac form** | `minFac_div_maxPrimeFac_succ_le_prod_prime_ratio`, l. 105 |
+| AAI Corollary B with equality-iff-central (Prop. 2.10) | **MC, parity-free** | `psi_le_mul_complement_and_eq_iff_centralizer`, `CyclicMaximality.lean` l. 105 |
+| Lemma 2.2(5)'s exact identity | **MC, parity-free** | `psi_eq_of_prime_power_complement`, `CoprimeActions.lean` l. 680 |
+| Lemma 2.2(1) trivial-or-fixed-point-free dichotomy | **MC** — the Gorenstein input already discharged internally | `conj_action_fixedPointFree_of_not_mem_centralizerIn` |
+| Lemma 2.2(5)'s *strict* packaging `ψ(G) < ψ(P)ψ(Z) + |P|ψ(F)` | **gap — packaging only**: strictness is positivity over a proper difference on top of the MC identity | small lemma, est. 30–60 lines |
+| Schur–Zassenhaus complement extraction | **MC, parity-free** | `Subgroup.exists_right_complement'_of_coprime` usage chain, gt-brief-03/05 |
+| The Sylow normality argument at index `< p` | **gap — reassembly, not new mathematics**: all pieces MC (`Sylow.card_eq_index_normalizer`, `card_sylow_modEq_one`, `le_normalizer_of_le_of_isCyclic`, `normalizer_eq_top_iff`) but the packaged machine `sylow_normal_of_le_zpowers_small_index` has the wrong shape (`< 2r` bound, oddness hypothesis — see §5.4) | est. 40–80 lines |
+| `ψ(C_n) > nφ(n)` (counting generators) | **gap — new, elementary** | small, est. 20–40 lines |
+| Lemma 2.1 (`φ(n) ≥ ((q−1)/p)n`) | **gap — new, elementary** | induction on prime divisors, est. 80–150 lines |
+| The `p = 2`/`p = 3` rational certificates | **gap — new, certificate-grade** | exactly the gt-brief-05 certificate character, est. 150–300 lines |
+| The `1/(r+1)` and `1/(q(q−1))` polynomial bounds | **gap — new, certificate-grade** | §3.1 step 5, §3.3 — est. 60–120 lines |
+| `ψ(C₂×C₂) = 7`, `ψ(C₄) = 11` numerals | **partially MC** — `psiC` numerals are computation-grade; `ψ(C₂×C₂)` needs the direct-product machinery on a non-cyclic group | small, est. 20–50 lines |
+| The induction-on-`p` / induction-on-`k` scaffolding | **pattern exists** — the gt-brief-03/05 descent architectures are direct templates | reuse by analogy |
+
+### 5.3. Orphan accounting — what the extraction leaves behind
+
+Per the gt-brief-01 precedent: **Herstein's theorem** ([7], via Proposition
+2.3), **the Robinson 2-group classification** (Theorem 5.3.4 of [10], via
+Proposition 2.6), **Burnside's `p`-nilpotence theorem** (Theorem 6 case
+(iii)), **the Ramanujan product** (Proposition 2.7 via Le Lionnais [8]),
+and **the smallest-prime cyclicity-nilpotence theorem** ("Theorem 10.1.9 in
+[5]", almost certainly a slip for Robinson [10]) are **all orphaned from
+the `7/11` core** — verified line by line against the proofs of Theorems 3,
+1 and Proposition 2: none of them is referenced. They live exclusively in
+the solvability stratum, which is out of scope. **The core is
+externality-free**: every input it consumes is either machine-checked in
+the project already or elementary arithmetic. The Gorenstein citation in
+Lemma 2.2(1) never materializes because the project discharged that
+coprime-action fact internally in the gt-brief-02/03 chain.
+
+### 5.4. The parity audit — required deliverable
+
+Step-by-step, for Theorems 3 and 1:
+
+1. **Averaging** (`ψ(C_n) ≥ (2/(p+1))n²` resp. the Lemma-2.1 chain):
+   parity-free — `psiC_lower` has no parity hypothesis (verified line by
+   line: the proof is factorization products and the telescope).
+2. **The normality argument**: parity-free *in the paper's form* — the
+   index bound is `< p` (Theorem 3) resp. `< 11(p+1)/14 ≤ p` (Theorem 1,
+   `p ≥ 5`) resp. the `n_3 ∈ {1,2}` count at `p = 3` — in each case the
+   Sylow count `≡ 1 (mod p)` has no survivor other than 1, so no parity
+   exclusion is ever needed. **The project's packaged machine is not
+   directly reusable**: `sylow_normal_of_le_zpowers_small_index`
+   (`SylowSmallIndex.lean` l. 66) carries `hodd : ¬ 2 ∣ Nat.card G` — but
+   verified by inspection, the oddness enters *only* in excluding the
+   survivor `[G : N] = r + 1` that exists at the looser `< 2r` bound
+   (`r+1` even divides the odd `|G|`, contradiction). At the paper's
+   tighter bound the survivor never exists; the parity-free variant is a
+   reassembly of the same machine-checked pieces, not new mathematics.
+   This is the audit's central finding: **the reuse failure is a packaging
+   mismatch, not an oddness dependency**.
+3. **The `p = 2` base case of Theorem 1**: intrinsically even — 2-group
+   orders, the index-2 maximal cyclic structure, the `ψ(C_{n/2}) + (n/2)²`
+   split. Nothing in the frozen odd-order machinery applies; but nothing
+   is needed beyond the cyclic arithmetic (parity-free MC) and elementary
+   order-divides-n counting. The `n = 4` equality boundary is exact
+   numerics (§3.3).
+4. **The `p = 3` certificates**: intrinsically mixed-parity (`n = 2^a 3^b`)
+   — pure rational arithmetic once the order-counting splits are in place.
+5. **The descent scaffolding** (induction on `k` for Theorem 3, on `p` for
+   Theorem 1): parity-uniform — the quotient never changes the smallest
+   prime in Theorem 3 (since `P` is at the largest prime and `k > 1`), and
+   Theorem 1's induction decreases the largest prime with no parity
+   constraint.
+6. **The endgame (Lemma 2.2(5) consumption)**: parity-free MC — the
+   coprime-action machinery never assumed oddness (verified:
+   `CoprimeActions.lean` quantifies over general coprime complements).
+
+**Verdict**: the parity audit is *clean* — no hidden oddness anywhere in
+the core's consumption chain; the only parity-sensitive artifact is the
+project's own `< 2r` small-index machine, which the core does not need in
+that shape. The widespread prior that "the HLM machinery is odd-order
+machinery" is true of the *project's frozen theorems* but false of the
+*underlying tools* — the tools are parity-free, and the 7/11 paper's use
+of the same circle of ideas at even order is therefore consistent.
+
+### 5.5. The decomposition into proof briefs — costed
+
+Calibration actuals: gt-brief-02 = 1403 lines, gt-brief-03 = 2594,
+gt-brief-05 = 1622. The extraction supports a **single-brief structure**
+(analogous to gt-brief-03's shape) or a two-brief split at the Theorem-3 /
+Theorem-1 boundary; the honest costing:
+
+| Component | Estimate | Friction |
+|---|---|---|
+| Elementary arithmetic layer: `ψ(C_n) > nφ(n)`, Lemma 2.1, `hlmF_two`, the `1/(r+1)` / `1/(q(q−1))` certificates, the `p = 2`/`p = 3` rational certificates | 300–500 lines | the `p = 3` certificates are the heavy items — two-term absorptions of exactly the gt-brief-05 character; the `n = 4` boundary bookkeeping |
+| Structural glue: parity-free small-index Sylow machine, Lemma 2.2(5) strict packaging, quotient-inheritance at the largest prime, `ψ(C₂×C₂)` numerals | 250–450 lines | the Sylow reassembly is the unpredictable item; complement extraction is templated from gt-brief-03/05 |
+| Theorem 3 | 250–450 lines | induction on `k`, the endgame assembly — structurally a simplified Proposition-D analogue |
+| Theorem 1 | 400–700 lines | induction on `p`, three case branches, the descent reusing Theorem 3 twice |
+| Proposition 2 attainment | 50–100 lines | computation-grade modulo the `C₂×C₂` numeral |
+| The unscoped-Thm9 assembly | 30–80 lines | the payoff — gt-brief-04-shaped glue |
+| **Total** | **1300–2300 lines** | within the gt-brief-03 scale |
+
+The elementary-attack check, per standing policy — one bounded step per
+glued piece: (i) the strict Lemma 2.2(5) packaging: no shortcut, the
+positivity argument is the content; (ii) the normality machine: no
+shortcut, the Sylow count is the content; (iii) the certificates:
+`nlinarith`/`polyrith`-style automation collapse risk is real but bounded
+—the gt-brief-05 experience says guided positivity is cheaper than
+debugging automated nonlinear search; (iv) the `n = 4` boundary: `decide`-grade.
+
+### 5.6. The gap list, precise — named lemmas, not areas
+
+1. `hlm711_theorem3 : ∀ {H} [Group H] [Fintype H], ¬ IsCyclic H → psiRatio H < 1/(minFac − 1)` — Theorem 3 in ratio form (statement shape to be fixed by a proof brief; the `minFac − 1` denominator wants the rational form `1/((minFac : ℚ) − 1)`).
+2. `hlm711_theorem1 : ∀ {H} [Group H] [Fintype H], ¬ IsCyclic H → psiRatio H ≤ 7/11` — Theorem 1 in ratio form.
+3. `hlm711_attainment` — Proposition 2, exact shape to be designed (`psiRatio` of `C_{2k} × C₂` at `n = 4k`, `k` odd — needs the group's type-level representation).
+4. `totient_ge_minFac_sub_one_div_maxPrimeFac_mul` — Lemma 2.1.
+5. `psiC_gt_card_mul_totient` — `ψ(C_n) > nφ(n)`.
+6. `sylow_normal_of_index_lt_prime` — the parity-free small-index machine.
+7. `psi_lt_prime_power_complement_strict` — the strict packaging of Lemma 2.2(5).
+8. The certificate suite (unnamed individually — the `p = 2`/`p = 3` rational chains, the `1/(r+1)` and `1/(q(q−1))` bounds) — priced as a block in §5.5.
+
+**External-input verdicts, explicit**: Herstein — **does not touch the
+core** (solvability-stratum exclusive, verified); the Robinson 2-group
+classification — **does not touch the core** (same); the Ramanujan
+product — **does not touch the core** (Theorem-10-only); Burnside
+`p`-nilpotence — **does not touch the core**; the smallest-prime
+cyclicity-nilpotence theorem — **does not touch the core**; Gorenstein's
+coprime-action theorem — *nominally* in the core via Lemma 2.2(1) but
+**already discharged inside the project** — no conditionalization needed
+anywhere. The core is fully unconditional: no named `Prop` hypotheses in
+the project's conditional/unconditional pattern are required for any of
+the core theorems.
+
+### 5.7. The honest scope recommendation
+
+**The evidence**: the upper-bound core is externality-free, parity-clean,
+majority-reused (the heavy machinery — AAI Corollary B, the semidirect
+arithmetic, the cyclic bounds — is machine-checked in sharper form than
+the paper states it), and its residual cost is concentrated in
+certificate-grade rational arithmetic of exactly the character the project
+has machine-checked three times running. The payoff is not decorative:
+the unscoped `Thm9Statement` is the mission's only known incomplete
+honesty surface — [4]'s Proposition 6 as published consumes the `7/11`
+bound at `q = 2`, the project formalized the odd-order path only, and
+closing the gap requires exactly Theorem 1 of this paper. The solvability
+stratum, by contrast, is orphaned, externality-heavy, and analytically
+out of reach.
+
+**The recommendation** (separated from the evidence, per the spec):
+formalize exactly **Theorem 3 + Theorem 1 + Proposition 2 + the
+unscoped-`Thm9` assembly** as one brief in the gt-brief-03 shape, est.
+1300–2300 lines, and mark the solvability stratum out of scope
+permanently. Corollary 4 is a two-line corollary that may be included or
+not at zero marginal cost; it has no consumer. Anything less than Theorem
+1 leaves the `7/11` theorem unproved and the unscoped statement open;
+anything more is the solvability stratum, which this extraction prices as
+not worth its cost at any currently visible horizon. The reviewer's prior
+is confirmed by the extraction, with one sharpening: the extraction
+additionally shows the core is *cheaper* than the prior feared, because
+the external inputs it dreaded (Herstein, the 2-group classification) are
+not in the core at all.
+
+---
+
+## 6. References, verbatim from the paper
+
+```
+[1]  H. Amiri, S.M. Jafarian Amiri, I.M. Isaacs, Sums of element orders in
+     finite groups, Comm. Algebra 37 (2009), 2978–2980.
+[2]  H. Amiri, S.M. Jafarian Amiri, Sum of element orders on finite groups
+     of the same order, J. Algebra Appl. 10 (2) (2011), 187–190.
+[3]  M. Garonzi, M. Patassini, Inequalities detecting structural properties
+     of a finite group, arXiv:1503.00355v2 (2015).
+[4]  S.M. Jafarian Amiri, Second maximum sum of element orders on finite
+     nilpotent groups, Comm. Algebra 41 (6) (2013), 2055–2059.
+[5]  S.M. Jafarian Amiri, M. Amiri, Second maximum sum of element orders on
+     finite groups, J. Pure Appl. Algebra 218 (3) (2014), 531–539.
+[6]  D. Gorenstein, Finite groups, Harper and Row, New York, 1968.
+[7]  I.N. Herstein, A remark on finite groups, Proc. Amer. Math. Soc. 9
+     (1958), 255–257.
+[8]  F. Le Lionnais, Les nombres remarquables, Hermann, Paris, 1983.
+[9]  D.V. Lytkina, V.D. Mazurov, Groups with given element orders, J.
+     Siberian Federal University Math. 7 (2) (2014), 191–203.
+[10] D.J.S. Robinson, A course in the theory of groups, 2nd edn., Springer,
+     New York, 1996.
+[11] R. Shen, G. Chen, C. Wu, On groups with the second largest value of
+     the sum of element orders, Comm. Algebra 43 (6) (2015), 2618–2631.
+```
+
+*Disambiguation, repeated from the header*: this paper's `[4]`/`[5]` are
+the Jafarian Amiri(-Amiri) papers, **not** the project's sources [4]/[5];
+this paper is itself `[12]` inside the project's source [4]
+(arXiv:1901.09662); its `[1]` is the AAI paper. The extraction's citations
+of "Theorem 10.1.9 in [5]" (§4) refer to this internal numbering.
