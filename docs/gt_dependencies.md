@@ -1,5 +1,18 @@
 # The two unformalised dependencies of Corollary 2 — extraction and consumption map
 
+> **Status note (2026-12-25, gt-brief-04).** Corollary 2 is **assembled**:
+> `HlmCorollary2Statement` — both halves of the project paper's headline
+> corollary — is machine-checked as `hlmCorollary2Statement_proved` in
+> `lean/PsiQ2/General/HLMCorollary2.lean`, unconditional, with axiom audit
+> exactly `[propext, Classical.choice, Quot.sound]`, frozen at tag
+> `gt-brief-04`. The assembly consumes exactly the inputs this document
+> extracted and the prior briefs discharged: `main_sharp` in the
+> `9 ∣ |H|` branch, `thm9StatementOdd_proved` in the `q ≥ 5` branch, and
+> `hlmTheoremAQ3Statement_proved` in the exact-division branch. **The
+> honesty-gap front is closed**: every external dependency of Corollary 2 is
+> machine-checked and the corollary itself is machine-checked. The note is
+> additive; the extraction below is unchanged.
+
 > **Status note (2026-12-25, gt-brief-03).** The §4.5 gt-brief-03 gap list is
 > **discharged**: `HlmTheoremAQ3Statement` — Theorem A part (1) of [5] at
 > `q = 3`, both halves, extracted in §3.4 — is machine-checked as

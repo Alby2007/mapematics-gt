@@ -145,6 +145,13 @@ standard axioms. It depends on `HLMPropositionD`, `HLMLemma25`,
 `HLMStructuralGlue`, `HLMTheoremAArithmetic` and the parametric extremal
 assembly of `PrimePrimeClassification`.
 
+`General/HLMCorollary2.lean` is Corollary 2 of the project paper, both halves,
+assembled from the three machine-checked inputs (gt-brief-04): `main_sharp`
+for the `9 ∣ |H|` branch, `thm9StatementOdd_proved` for `q ≥ 5`, and
+`hlmTheoremAQ3Statement_proved` for exact division, closing
+`hlmCorollary2Statement_proved : HlmCorollary2Statement` — unconditional,
+standard axioms. It depends on `HLMPropositionE` and `Q3/Equality`.
+
 ## Parametric
 
 `Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundles
