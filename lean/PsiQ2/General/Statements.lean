@@ -92,6 +92,20 @@ def HlmTheoremAQ3Statement : Prop :=
     psiRatio H ≤ 85 / 301 ∧
       (psiRatio H = 85 / 301 ↔ IsPrimePrimeExtremalAt 3 7 H)
 
+/-- **H_Cor2.** Corollary 2 of the project paper, both halves, assembled from
+machine-checked inputs: the paper's own Theorem 1 (`main_sharp`), the
+second-maximal inequality of [4] at odd `q` (`thm9StatementOdd_proved`), and
+Theorem A part (1) of [5] at `q = 3` (`hlmTheoremAQ3Statement_proved`).
+The first conjunct is the strict-inequality nilpotence conclusion; the second
+is the equality classification, with `IsPrimePrimeExtremalAt 3 7 H` encoding
+exactly the paper's `H ≅ (C₇ ⋊ C₃) × C_m`, `(m, 42) = 1` within odd order
+(`m = 1` permitted).  It is not Theorem A part (2), not the `q > 3` material,
+and not Corollaries B/C of [5]. -/
+def HlmCorollary2Statement : Prop :=
+  ∀ {H : Type u} [Group H] [Fintype H], ¬ 2 ∣ Fintype.card H →
+    ((85 / 301 : ℚ) < psiRatio H → Group.IsNilpotent H) ∧
+      (¬ Group.IsNilpotent H → psiRatio H = 85 / 301 → IsPrimePrimeExtremalAt 3 7 H)
+
 /-- **H_Thm31.** Herzog, Longobardi and Maj, Comm. Algebra 47 (2019),
 Theorem 3.1, as invoked in the draft:
 
