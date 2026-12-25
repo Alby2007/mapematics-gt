@@ -101,7 +101,6 @@ theorem hlm_isCyclic_of_centralizing_complement_subgroup {H : Type u} [Group H] 
     exact ⟨‹_›, ‹_›, hcop⟩
   exact (MulEquiv.isCyclic eprod).mp hcycprod
 
-set_option maxHeartbeats 1200000 in
 /-- **[5] Lemma 2.5**, the quantitative semidirect bound with equality
 propagation: for `G = P ⋊ F` non-cyclic with `P` a nontrivial cyclic
 `p`-subgroup of order `p^a`, `F` a cyclic coprime complement, and `q` a lower
@@ -232,10 +231,12 @@ theorem hlm_lemma25 {G : Type u} [Group G] [Fintype G]
   set v : ℚ := (q : ℚ) ^ 2 - q + 1 with hv
   -- assembly chain
   have chain1 : t + s * (1 - t) ≤ t + u * (1 - t) := by
-    nlinarith [hubd, ht1pos]
+    have hmul : s * (1 - t) ≤ u * (1 - t) := mul_le_mul_of_nonneg_right hubd ht1pos.le
+    linarith
   have chain2 : t + u * (1 - t) = u + t * (1 - u) := by ring
   have chain3 : u + t * (1 - u) ≤ u + (1 / v) * (1 - u) := by
-    nlinarith [htbd, hu1pos]
+    have hmul : t * (1 - u) ≤ (1 / v) * (1 - u) := mul_le_mul_of_nonneg_right htbd hu1pos.le
+    linarith
   have chain4 : u + (1 / v) * (1 - u) = hlmGQ q p := by
     have hpsiCp : (psiC p : ℚ) = (p : ℚ) ^ 2 - p + 1 := hlm_psiC_prime_form hp
     have huform : u = (p : ℚ) / ((p : ℚ) ^ 2 - p + 1) := by

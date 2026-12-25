@@ -246,7 +246,6 @@ theorem hlm_psiC_prime_form {p : ℕ} (hp : p.Prime) :
   field_simp
   ring
 
-set_option maxHeartbeats 800000 in
 /-- The terminal algebra of Lemma 2.5: `u + (1/v)(1−u) = g_q(p)`. -/
 theorem hlm_lemma25_terminal_algebra {p q : ℕ} (hp : p.Prime) (hq3 : 3 ≤ q) :
     (p : ℚ) / ((p : ℚ) ^ 2 - p + 1) +
