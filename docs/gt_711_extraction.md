@@ -426,11 +426,19 @@ by contraposition. Step by step, verified against the rendered pages:
      asserts this without proof; the mechanism, reconstructed: cross-multiply
      to `q(q−1)(r^{2s−1}+1) < r^{2s+1}+1`, then note `q(q−1) ≤ r(r−1)`
      (since `r ≥ q` and both factors increase), so it suffices that
-     `r(r−1)(r^{2s−1}+1) = (r−1)r^{2s} + r(r−1) < r^{2s+1} + 1`; the two
-     pieces are `(r−1)r^{2s} < r^{2s+1}` strict and
-     `r(r−1) < r² ≤ r^{2s+1}` (the latter using `2s+1 ≥ 3` since `s ≥ 1`),
-     a strict-plus-strict sum. Both pieces are positive-term dominations,
-     exactly of the gt-brief-05 certificate character.
+     `r(r−1)(r^{2s−1}+1) < r^{2s+1} + 1`. The exact expansion does the
+     work: `(r−1)r^{2s} = r^{2s+1} − r^{2s}` identically, so
+     `r(r−1)(r^{2s−1}+1) = (r−1)r^{2s} + r(r−1) = r^{2s+1} − r^{2s} + r² − r`,
+     and the comparison against `r^{2s+1} + 1` reduces (cancelling the
+     shared `r^{2s+1}`) to `r² − r < r^{2s} + 1` — immediate since
+     `r² − r < r² ≤ r^{2s} + 1` for `s ≥ 1` (as `2s ≥ 2`). A positive-term
+     domination; no summing of strict pieces is needed.
+     *(Correction, gt-brief-07 Step 0: an earlier version of this
+     reconstruction justified the final step as "a strict-plus-strict sum"
+     of `(r−1)r^{2s} < r^{2s+1}` and `r(r−1) < r² ≤ r^{2s+1}` — that does
+     not close as written, since the sum bounds only by `2r^{2s+1}`. The
+     exact-expansion mechanism above replaces it; the assessment of the
+     integrity note below — elementary but not trivial — stands.)*
      *Extraction-integrity note: this is the one place in the core where
      the paper elides a non-immediate arithmetic step entirely — it is
      elementary but not trivial, and a proof brief should expect a guided
