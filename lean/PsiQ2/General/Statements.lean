@@ -1,6 +1,7 @@
 import PsiQ2.General.CyclicArithmetic
 import PsiQ2.General.PrimeIndexCase3
 import PsiQ2.Parametric.PrimePrimeExtremal
+import PsiQ2.General.NextPrime
 import Mathlib.GroupTheory.Nilpotent
 import Mathlib.GroupTheory.Complement
 
@@ -105,6 +106,45 @@ def HlmCorollary2Statement : Prop :=
   ∀ {H : Type u} [Group H] [Fintype H], ¬ 2 ∣ Fintype.card H →
     ((85 / 301 : ℚ) < psiRatio H → Group.IsNilpotent H) ∧
       (¬ Group.IsNilpotent H → psiRatio H = 85 / 301 → IsPrimePrimeExtremalAt 3 7 H)
+
+/-- **H_ThmA_qgt3_ineq.** Herzog, Longobardi and Maj, arXiv:1905.12291,
+Theorem A part (2), the **inequality content only**:
+
+"`G` non-cyclic of odd order `n = qm`, `q` the smallest prime divisor of `n`,
+`(m, q) = 1`, `q > 3`  ⇒  `ψ(G)/ψ(C_n) ≤ f(p)`, where `p` is the smallest
+prime bigger than `q` and `f(x) = (x⁴+x³−x²+1)/(x⁵+1)`."
+
+The exact-division hypothesis `n = qm` with `(m, q) = 1` is encoded uniformly
+in `q` as `¬ minFac² ∣ card`, exactly as in the paper's setup; `hlmF` is the
+project's encoding of the paper's `f`; `Nat.nextPrime` is the least prime
+strictly above the argument, anchored by its three characterization lemmas.
+The equality half of Theorem A part (2) is **not** part of this statement:
+it is Tier-2 material through Proposition E at `q > 3` and is deliberately
+excluded here. -/
+def HlmTheoremAQGt3IneqStatement : Prop :=
+  ∀ {H : Type u} [Group H] [Fintype H], ¬ IsCyclic H →
+    ¬ 2 ∣ Fintype.card H →
+    3 < (Fintype.card H).minFac →
+    ¬ (Fintype.card H).minFac ^ 2 ∣ Fintype.card H →
+    psiRatio H ≤ hlmF ((Fintype.card H).minFac.nextPrime : ℚ)
+
+/-- **H_CorB_ineq.** Herzog, Longobardi and Maj, arXiv:1905.12291,
+Corollary B, the **inequality content only**: the uniform numerals of the
+exact-division second-maximal bound,
+
+"`G` non-cyclic of odd order `n = qm` as above  ⇒  `ψ(G)/ψ(C_n) ≤ 85/301`
+if `q = 3` and `ψ(G)/ψ(C_n) ≤ 337/2101` if `q > 3`."
+
+The equality characterizations of Corollary B are **not** part of this
+statement: the part-(2) equality case consumes Proposition E at `q > 3` and
+is Tier-2 material; the part-(1) equality case is already machine-checked as
+the equality half of `HlmTheoremAQ3Statement`. -/
+def HlmCorollaryBIneqStatement : Prop :=
+  ∀ {H : Type u} [Group H] [Fintype H], ¬ IsCyclic H →
+    ¬ 2 ∣ Fintype.card H →
+    ¬ (Fintype.card H).minFac ^ 2 ∣ Fintype.card H →
+    ((Fintype.card H).minFac = 3 → psiRatio H ≤ 85 / 301) ∧
+      (3 < (Fintype.card H).minFac → psiRatio H ≤ 337 / 2101)
 
 /-- **H_Thm31.** Herzog, Longobardi and Maj, Comm. Algebra 47 (2019),
 Theorem 3.1, as invoked in the draft:
