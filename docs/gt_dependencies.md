@@ -1376,3 +1376,38 @@ extraction above already maps exactly which of these become live.
    extracted here. The machinery-class inputs inside the sources
    (Shen–Chen–Wu; the `2m` paper's Lemma 2.7; the `7/11` theorem) are all
    orphaned by the scoping — deliberately, and recorded.
+
+## 6. Status note (gt-brief-05, additive)
+
+As of gt-brief-05 the following additional material of [5] is
+machine-checked, all unconditional (standard axioms only):
+
+1. **Theorem A part (2) at `q > 3`, the inequality half**
+   (`hlmTheoremAQGt3IneqStatement_proved`): for `G` non-cyclic of odd
+   order with smallest prime divisor `q > 3` exactly dividing `|G|`,
+   `psiRatio G ≤ f(p)` where `p` is the smallest prime strictly above
+   `q`, with `Nat.nextPrime` machine-checked against its three anchoring
+   characterizations.
+2. **Corollary B, the inequality content**
+   (`hlmCorollaryBIneqStatement_proved`): the uniform numerals — `85/301`
+   at `q = 3` (the inequality half of the already machine-checked
+   Theorem A part (1)) and `337/2101` at `q > 3` (the variable-`q`
+   Proposition D descended through `f(p) ≤ f(7)`).
+3. The supporting machinery, all new and additive: the **strong form of
+   Bertrand's postulate** (`exists_prime_strong_bertrand`,
+   `nextPrime_add_two_le`) — for `3 < n` a prime in `(n, 2n − 2]`,
+   Bertrand's original assertion, proved by mirroring mathlib's
+   central-binomial analysis with the extra prime factor absorbed at the
+   same concavity threshold `512` plus an explicit prime ladder below;
+   the variable-`q` certificate layer (`hlmF` and `hlmGQ` monotonicity,
+   the Proposition-2.2 polynomial pivot `prop22_chain`); and the
+   variable-`q` structural glue (complement normalisation, the modular
+   deduction, exact-division quotient inheritance).
+
+**What is not machine-checked, said plainly**: every equality
+classification at `q > 3` — Proposition E at `q > 3`, the equality half
+of Theorem A part (2), and the equality characterizations of Corollary B
+— is Tier-2 material (through Proposition 7 of [4] and two further
+papers) and no part of gt-brief-05. Nothing here is evidence toward any
+equality case at `q > 3`.
+

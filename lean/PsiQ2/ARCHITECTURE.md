@@ -152,6 +152,41 @@ for the `9 ∣ |H|` branch, `thm9StatementOdd_proved` for `q ≥ 5`, and
 `hlmCorollary2Statement_proved : HlmCorollary2Statement` — unconditional,
 standard axioms. It depends on `HLMPropositionE` and `Q3/Equality`.
 
+`General/NextPrime.lean` defines `Nat.nextPrime q`, the smallest prime strictly
+above `q`, with its three anchoring characterization lemmas (gt-brief-05).
+
+`General/StrongBertrand.lean` proves the strong form of Bertrand's postulate
+(gt-brief-05): for `3 < n` there is a prime `p` with `n < p` and
+`p + 2 ≤ 2n` — Bertrand's original assertion, excluding `2n − 1` — mirroring
+mathlib's central-binomial analysis with the single extra prime factor
+absorbed, the same concavity threshold `512`, and an explicit cascading prime
+ladder below it; consumed as `nextPrime_add_two_le`.
+
+`General/HLMVariableArithmetic.lean` is the variable-`q` certificate layer
+(gt-brief-05): the monotonicity of `hlmF` and of `hlmGQ` in the second
+argument, `hlmF_seven`, the Proposition-2.2 polynomial pivot, and
+`prop22_chain` — `g_q(p₂) < f(nextPrime q)` at `2q + 1 ≤ p₂`.
+
+`General/HLMStructuralGlueQ.lean` is the structural glue at variable `q`
+(gt-brief-05): the complement-normalisation chain, the modular deduction,
+and the exact-division quotient inheritance, alongside the frozen `q = 3`
+declarations of `HLMStructuralGlue`.
+
+`General/HLMPropositionDQgt3.lean` is Proposition D at `q > 3` — the
+inequality half of Theorem A part (2) at variable smallest prime `q ≥ 5`:
+`hlm_propD_qgt3` bounds `psiRatio H` by `hlmF (nextPrime q)` within the
+exact-division class, architecturally parallel to `HLMPropositionD`, through
+the strong-Bertrand-fed averaging chain, the modular-deduction endgame, and
+the prime-index branch. It depends on `HLMStructuralGlueQ` and
+`HLMVariableArithmetic`.
+
+`General/HLMCorollaryB.lean` assembles the brief's two headline endpoints
+(gt-brief-05): `hlmTheoremAQGt3IneqStatement_proved` and
+`hlmCorollaryBIneqStatement_proved` — Theorem A part (2) at `q > 3`, the
+inequality half, and Corollary B's inequality content (the uniform numerals
+`85/301` at `q = 3` and `337/2101` at `q > 3`) — unconditional, standard
+axioms. No equality content at `q > 3` is in scope anywhere.
+
 ## Parametric
 
 `Parametric/Hypotheses.lean` defines the purely numerical hypothesis bundles
