@@ -1,27 +1,9 @@
 # Math Atlas
 
-> **Track note (2026-12-23, gt-brief-01; updated 2026-12-27, gt-brief-12).**
-> This repository (`maths2`, remote `mapematics-gt`) is the
-> **group-theory-paper track**, forked from `mapematics` at master `c6721a0`.
-> The Sophie Germain sieve track is a **frozen snapshot** here: it continues
-> in the upstream repository and is never edited in this one. Conversely the
-> group-theory development is fossilised upstream: all group-theory work
-> happens here. The mission of this track was the paper *A sharp bound for
-> sums of element orders in non-nilpotent groups of odd order* — first
-> closing its last honesty gap (the two cited-but-unformalised dependencies
-> of Corollary 2), then bringing the expository proof sketches to specialist
-> standard. (The paper is now titled *Sums of element orders,
-> supersolvability and nilpotency in groups of odd order*; its numbering has
-> changed, and references to its results below use the numbering of the time
-> unless they say otherwise.)
-> **Both halves are complete as of `gt-brief-12`**; the per-brief
-> account is under "How the repository got here" below. This track's briefs
-> are `specs/gt-brief-*.md` with tags `gt-brief-NN`, a namespace disjoint
-> from the upstream `math-atlas-brief-*` series. Cross-pollination between
-> the two repositories is by manual cherry-pick only. The rest of this README
-> is the upstream snapshot and describes the shared history accurately;
-> where its "current status" speaks of the sieve, that is the frozen
-> snapshot.
+> **This repository has moved to
+> [`Alby2007/mapematics`](https://github.com/Alby2007/mapematics).** All its
+> commits and `gt-brief-NN` tags are there too, and new work happens there.
+> This copy is kept so that links and tags cited in the papers keep working.
 
 Math Atlas began as a concept-dependency-graph project: a Lean/mathlib
 ground-truth graph and textbook extraction graphs sharing one schema, aligned
